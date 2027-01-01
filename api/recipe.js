@@ -1,46 +1,66 @@
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
-
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: "Faqat POST so‘rovlari qabul qilinadi" });
+    return res.status(405).json({ error: 'Faqat POST so‘rovi qabul qilinadi' });
   }
 
-  const { foodName, ingredients } = req.body;
+  const { foodName } = req.body || {};
+  if (!foodName || !String(foodName).trim()) {
+    return res.status(400).json({ error: 'Taom nomi kiritilmadi' });
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
-
   if (!apiKey) {
-    return res.status(500).json({ error: "API kalit sozlanmagan" });
+    return res.status(500).json({ error: 'GEMINI_API_KEY sozlanmagan' });
   }
 
-  const prompt = ingredients && ingredients.length > 0
-    ? `Quyidagi masalliqlar bilan taom retseptini tayyorlab bering: ${ingredients.join(', ')}. Taom nomi: ${foodName}. Retseptni o‘zbek tilida, kg, g, L, ml o‘lchovlarida va bosqichma-bosqich tushuntirib bering.`
-    : `${foodName} taomining haqiqiy va batafsil retseptini tayyorlab bering. Hamma masalliqlarni kg, g, L, ml o‘lchovlarida, mukammal o‘zbek tilida yozing.`;
+  const prompt = `Sen professional o‘zbek oshpazisan. "${foodName}" taomi uchun haqiqiy, aniq va batafsil retseptni FAQAT o‘zbek tilida (lotin yozuvida) ber.
+Faqat quyidagi JSON formatda javob qaytar, boshqa matn yozma:
+{
+  "name": "Taom nomi",
+  "origin": "Davlati",
+  "emoji": "🍽️",
+  "time": "Tayyorlash vaqti (masalan: 50 daq)",
+  "difficulty": "Oson | O‘rtacha | Qiyin",
+  "servings": 4,
+  "description": "Qisqa mazali tavsif",
+  "ingredients": [
+    { "name": "Masalliq nomi", "qty": 500, "unit": "g" }
+  ],
+  "steps": [
+    "1-bosqich batafsil",
+    "2-bosqich batafsil"
+  ],
+  "tip": "Oshpaz siri"
+}
+Qoidalar: unit faqat "g", "ml" yoki "dona" bo‘lsin (1 kg o‘rniga 1000 va "g", 1.5 L o‘rniga 1500 va "ml" yoz — ilova o‘zi kg va L ga aylantiradi).`;
 
   try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.7 }
-      })
-    });
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.4
+          }
+        })
+      }
+    );
 
     const data = await response.json();
-
-    if (data.candidates && data.candidates[0].content.parts[0].text) {
-      return res.status(200).json({ recipe: data.candidates[0].content.parts[0].text });
-    } else {
-      return res.status(500).json({ error: "Retseptni shakllantirishda xatolik yuz berdi" });
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) {
+      return res.status(502).json({ error: 'Gemini javob qaytarmadi' });
     }
-  } catch (error) {
-    return res.status(500).json({ error: error.message });
+
+    const recipe = JSON.parse(rawText);
+    return res.status(200).json({ recipe });
+  } catch (err) {
+    return res.status(500).json({ error: 'Server xatosi: ' + err.message });
   }
 }
+
 
