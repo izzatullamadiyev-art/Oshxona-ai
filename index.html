@@ -2887,24 +2887,46 @@
     renderTimerUI();
     applyLanguage();
     syncTelegramBackButton();
-    async function generateRecipe(selectedIngredients) {
-  const apiKey = "YOUR_API_KEY"; // Shu yerga kalitingizni qo‘yasiz
+  async function generateRecipe(dishName) {
+  const prompt = `
+Siz professional oshpaz va kulinariya mutaxassisisiz.
+Foydalanuvchi "${dishName}" taomini so'radi.
+
+Ushbu taom bo'yicha quyidagi tartibda to'liq, tushunarli va tabiiy o'zbek tilida retsept yozib bering:
+1. **Taom nomi va kelib chiqishi:** Qaysi davlat yoki xalqning milliy taomi ekanligi va qisqacha tarixi.
+2. **Kerakli masalliqlar (aniq o'lchovlari bilan):**
+   - Asosiy mahsulotlar (gramm, dona, stakan yoki litrda).
+   - Ziravorlar (tuz, murch, kashnich, zira va boshqalar — choy qoshiq yoki osh qoshiqda).
+3. **Tayyorlanish vaqti va bosqichlari:**
+   - Qaysi masalliq qancha vaqt qovurilishi, qancha vaqt qaynatilishi yoki dimlanishini aniq daqiqalarda yozing.
+   - Har bir qadamni uyda o'qib, bemalol tayyorlay oladigan darajada sodda tushuntiring.
+4. **Foydali maslahat:** Taomni yanada mazaliroq chiqarish uchun bitta kichik sir.
+`;
+  const apiKey = process.env.GEMINI_API_KEY;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
   const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify({
-      contents: [{
-        parts: [{ text: `Sizda quyidagi masalliqlar bor: ${selectedIngredients.join(', ')}. Shu masalliqlardan foydalanib, milliy yoki tezkor taom retseptini va unda yetishmayotgan masalliqlarni aniq yozib ber.` }]
-      }]
-    })
+      contents: [
+        {
+          parts: [{ text: prompt }],
+        },
+      ],
+    }),
   });
 
   const data = await response.json();
-  return data.candidates[0].output.content.parts[0].text;
+
+  if (!response.ok || !data.candidates?.length) {
+    throw new Error(data.error?.message || "Gemini API dan javob olib bo'lmadi");
+  }
+
+  return data.candidates[0].content.parts[0].text;
 }
-const promptText = `Foydalanuvchi "${dishName}" taomini tayyorlamoqchi. Shu taom uchun kerakli masalliqlarni va to‘liq tayyorlash bosqichlarini tushunarli tilda yozib ber.`;
      </script>
 </body>
 </html>
