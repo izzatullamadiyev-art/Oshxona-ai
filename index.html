@@ -2902,6 +2902,7 @@ Ushbu taom bo'yicha quyidagi tartibda to'liq, tushunarli va tabiiy o'zbek tilida
    - Har bir qadamni uyda o'qib, bemalol tayyorlay oladigan darajada sodda tushuntiring.
 4. **Foydali maslahat:** Taomni yanada mazaliroq chiqarish uchun bitta kichik sir.
 `;
+
   const apiKey = process.env.GEMINI_API_KEY;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
@@ -2927,6 +2928,7 @@ Ushbu taom bo'yicha quyidagi tartibda to'liq, tushunarli va tabiiy o'zbek tilida
 
   return data.candidates[0].content.parts[0].text;
 }
+
      </script>
 </body>
 </html>
