@@ -2887,6 +2887,24 @@
     renderTimerUI();
     applyLanguage();
     syncTelegramBackButton();
-  </script>
+    async function generateRecipe(selectedIngredients) {
+  const apiKey = "YOUR_API_KEY"; // Shu yerga kalitingizni qo‘yasiz
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{
+        parts: [{ text: `Sizda quyidagi masalliqlar bor: ${selectedIngredients.join(', ')}. Shu masalliqlardan foydalanib, milliy yoki tezkor taom retseptini va unda yetishmayotgan masalliqlarni aniq yozib ber.` }]
+      }]
+    })
+  });
+
+  const data = await response.json();
+  return data.candidates[0].output.content.parts[0].text;
+}
+const promptText = `Foydalanuvchi "${dishName}" taomini tayyorlamoqchi. Shu taom uchun kerakli masalliqlarni va to‘liq tayyorlash bosqichlarini tushunarli tilda yozib ber.`;
+     </script>
 </body>
 </html>
