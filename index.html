@@ -1,2934 +1,664 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" translate="no" class="notranslate">
+<html lang="uz">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="google" content="notranslate" />
-  <title>OshxonaAI — Smart Fridge & Recipe Assistant</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>AI Oshpaz — Kulinariya Yordamchisi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
-    :root {
-      --bg-a: #f2f4f8;
-      --bg-b: #e6ebf2;
-      --surface: rgba(255, 255, 255, 0.78);
-      --surface-solid: #ffffff;
-      --surface-soft: rgba(255, 255, 255, 0.56);
-      --surface-inset: rgba(20, 28, 42, 0.055);
-      --border: rgba(20, 28, 42, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.9);
-      --text: #111622;
-      --text-muted: #5f6b7d;
-      --text-soft: #8793a6;
-      --accent: #10d484;
-      --accent-dark: #079d61;
-      --accent-glow: rgba(16, 212, 132, 0.32);
-      --cta-bg: #14171f;
-      --cta-text: #ffffff;
-      --danger: #f43f5e;
-      --blue: #3b82f6;
-      --shadow-lg: 0 22px 50px -18px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.06);
-      --shadow-sm: 0 8px 22px -8px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --shadow-pill: 0 10px 26px -10px rgba(15, 23, 42, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.92);
-      --bot-shell: #171a22;
-      --bot-eye: #29f09c;
-      --bot-eye-glow: rgba(41, 240, 156, 0.65);
+    * {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    html[data-theme="dark"] {
-      --bg-a: #0c0f15;
-      --bg-b: #131722;
-      --surface: rgba(24, 29, 40, 0.78);
-      --surface-solid: #181d28;
-      --surface-soft: rgba(28, 34, 48, 0.58);
-      --surface-inset: rgba(255, 255, 255, 0.07);
-      --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f3f6fb;
-      --text-muted: #a1acbe;
-      --text-soft: #6e7a90;
-      --accent: #22e596;
-      --accent-dark: #10c47a;
-      --accent-glow: rgba(34, 229, 150, 0.35);
-      --cta-bg: #f4f7fc;
-      --cta-text: #0f131b;
-      --shadow-lg: 0 26px 60px -20px rgba(0, 0, 0, 0.7), 0 4px 16px rgba(0, 0, 0, 0.35);
-      --shadow-sm: 0 10px 26px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      --shadow-pill: 0 12px 30px -10px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-      --bot-shell: #0f1218;
-      --bot-eye: #35f5a6;
-      --bot-eye-glow: rgba(53, 245, 166, 0.75);
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse 80% 55% at 18% 4%, rgba(16, 212, 132, 0.11), transparent 60%),
-        radial-gradient(ellipse 70% 55% at 88% 12%, rgba(99, 102, 241, 0.10), transparent 58%),
-        linear-gradient(160deg, var(--bg-a), var(--bg-b));
+      background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 45%, #020617 100%);
+      color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background 0.45s ease, color 0.35s ease;
     }
 
+    /* Decorative Liquid Glass Blobs */
+    .blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .blob-1 {
+      width: 280px;
+      height: 280px;
+      background: #10b981;
+      top: -60px;
+      right: -60px;
+    }
+    .blob-2 {
+      width: 320px;
+      height: 320px;
+      background: #6366f1;
+      bottom: -80px;
+      left: -80px;
+    }
+
+    /* Frosted Glass Card */
     .glass {
-      background: var(--surface);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
 
-    .glass-soft {
-      background: var(--surface-soft);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-    }
-
-    /* Sculpted Day/Night Theme Toggle (inspired by x5senso & Anton Meshchin) */
-    .theme-toggle {
-      position: relative;
-      flex-shrink: 0;
-      width: 60px;
-      height: 34px;
-      border-radius: 999px;
-      padding: 4px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      overflow: hidden;
-      background: linear-gradient(180deg, #b6dcfb 0%, #e7f3ff 100%);
-      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.12), 0 6px 18px -8px rgba(245, 158, 11, 0.38);
-      transition: all 0.45s cubic-bezier(.22,1,.36,1);
-    }
-    html[data-theme="dark"] .theme-toggle {
-      background: linear-gradient(180deg, #0b0f1c 0%, #1c243b 100%);
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55), 0 0 18px rgba(96, 165, 250, 0.25);
-    }
-    .theme-clouds, .theme-stars {
-      position: absolute; inset: 0; pointer-events: none; transition: opacity 0.35s ease, transform 0.45s ease;
-    }
-    .theme-clouds { opacity: 1; }
-    html[data-theme="dark"] .theme-clouds { opacity: 0; transform: translateY(6px); }
-    .theme-stars { opacity: 0; transform: translateY(-6px); }
-    html[data-theme="dark"] .theme-stars { opacity: 1; transform: translateY(0); }
-
-    .theme-thumb {
-      position: relative;
-      z-index: 2;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at 35% 30%, #fff7d1 0%, #fcd34d 45%, #f59e0b 100%);
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.72), 0 2px 6px rgba(0,0,0,0.18);
-      transform: translateX(0);
-      transition: transform 0.45s cubic-bezier(.22,1.28,.36,1), background 0.35s ease, box-shadow 0.35s ease;
-    }
-    html[data-theme="dark"] .theme-thumb {
-      transform: translateX(24px);
-      background: radial-gradient(circle at 35% 30%, #f8fafc 0%, #cbd5e1 65%, #64748b 100%);
-      box-shadow: 0 0 16px rgba(147, 197, 253, 0.75), inset -3px -2px 5px rgba(15, 23, 42, 0.35);
-    }
-
-    /* Interactive Chef AI Bot (Amo Bot + Robot AI Loading + NAVI Moods) */
-    .bot-stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 12px 12px;
-      border-radius: 28px;
-      overflow: hidden;
-      transition: background 0.45s ease;
-    }
-    .bot-aura {
-      position: absolute;
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      filter: blur(42px);
-      opacity: 0.45;
-      pointer-events: none;
-      background: var(--accent);
-      transition: background 0.45s ease, opacity 0.4s ease, transform 0.6s ease;
-    }
-    .bot-stage[data-mood="happy"] .bot-aura { background: #10d484; opacity: 0.52; }
-    .bot-stage[data-mood="thinking"] .bot-aura { background: #6366f1; opacity: 0.5; transform: scale(1.1); }
-    .bot-stage[data-mood="focused"] .bot-aura { background: #3b82f6; opacity: 0.48; }
-    .bot-stage[data-mood="proud"] .bot-aura { background: #f59e0b; opacity: 0.46; }
-    .bot-stage[data-mood="surprised"] .bot-aura { background: #f43f5e; opacity: 0.42; }
-
-    .bot-brackets {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      user-select: none;
-    }
-    .bot-brackets span.corner {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      border: 2px solid var(--text-soft);
-      opacity: 0.55;
-      transition: all 0.35s cubic-bezier(.22,1,.36,1);
-    }
-    .bot-stage[data-mood="thinking"] .bot-brackets span.corner {
-      border-color: var(--accent);
-      opacity: 1;
-      transform: scale(0.92);
-    }
-    .corner.tl { top: 4px; left: 4px; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
-    .corner.tr { top: 4px; right: 4px; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
-    .corner.bl { bottom: 4px; left: 4px; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
-    .corner.br { bottom: 4px; right: 4px; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
-
-    .bot-head {
-      position: relative;
-      width: 82px;
-      height: 66px;
-      border-radius: 26px;
-      background: linear-gradient(155deg, #252a36 0%, var(--bot-shell) 65%);
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.42), inset 0 2px 4px rgba(255, 255, 255, 0.16);
-      display: grid;
-      place-items: center;
-      transition: transform 0.3s cubic-bezier(.22,1.4,.36,1), background 0.35s ease, border-color 0.35s ease;
-    }
-    .bot-stage[data-mood="active"] .bot-head,
-    .bot-stage[data-mood="happy"] .bot-head {
-      background: linear-gradient(155deg, #1de496 0%, #0cae6d 100%);
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 14px 32px -6px rgba(16, 212, 132, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.45);
-    }
-    .bot-stage[data-mood="active"] .bot-eye,
-    .bot-stage[data-mood="happy"] .bot-eye {
-      background: #06281b;
-      box-shadow: none;
-    }
-    .bot-head:active { transform: scale(0.93); }
-
-    .bot-ear {
-      position: absolute;
-      top: 50%;
-      width: 6px;
-      height: 18px;
-      border-radius: 6px;
-      background: var(--bot-shell);
-      border: 1px solid rgba(255,255,255,0.16);
-      transform: translateY(-50%);
-    }
-    .bot-ear.left { left: -7px; }
-    .bot-ear.right { right: -7px; }
-
-    .bot-eyes {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 15px;
-      transition: transform 0.14s ease-out;
-    }
-    .bot-eye {
-      width: 11px;
-      height: 17px;
-      border-radius: 999px;
-      background: var(--bot-eye);
-      box-shadow: 0 0 12px var(--bot-eye-glow);
-      transition: all 0.25s cubic-bezier(.22,1.25,.36,1);
-    }
-    .bot-eye.blink { transform: scaleY(0.12); }
-
-    /* Eye mood shapes inspired by Meta Quest sticker sheet & NAVI */
-    .bot-stage[data-mood="happy"] .bot-eye {
-      width: 14px;
-      height: 10px;
-      border-radius: 14px 14px 3px 3px;
-      background: transparent;
-      border-top: 4px solid #06281b;
-      box-shadow: none;
-    }
-    .bot-stage[data-mood="wink"] .bot-eye.right {
-      height: 4px;
-      border-radius: 4px;
-      transform: translateY(1px);
-    }
-    .bot-stage[data-mood="surprised"] .bot-eye {
-      width: 14px;
-      height: 19px;
-      background: #ff6b81;
-      box-shadow: 0 0 14px rgba(255,107,129,0.7);
-    }
-    .bot-stage[data-mood="focused"] .bot-eye {
-      width: 14px;
-      height: 10px;
-      border-radius: 5px;
-      background: #60a5fa;
-      box-shadow: 0 0 12px rgba(96,165,250,0.8);
-    }
-    .bot-stage[data-mood="proud"] .bot-eye {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #fbbf24;
-      box-shadow: 0 0 14px rgba(251,191,36,0.75);
-    }
-    .bot-dots {
-      display: none;
-      grid-template-columns: repeat(3, 6px);
-      gap: 5px;
-    }
-    .bot-stage[data-mood="thinking"] .bot-eyes { display: none; }
-    .bot-stage[data-mood="thinking"] .bot-dots { display: grid; }
-    .bot-dots i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--bot-eye);
-      animation: dotPulse 1.1s infinite ease-in-out;
-    }
-    .bot-dots i:nth-child(2) { animation-delay: 0.12s; }
-    .bot-dots i:nth-child(3) { animation-delay: 0.24s; }
-    .bot-dots i:nth-child(4) { animation-delay: 0.36s; }
-    .bot-dots i:nth-child(5) { animation-delay: 0.48s; }
-    .bot-dots i:nth-child(6) { animation-delay: 0.6s; }
-    .bot-dots i:nth-child(7) { animation-delay: 0.72s; }
-    .bot-dots i:nth-child(8) { animation-delay: 0.84s; }
-    .bot-dots i:nth-child(9) { animation-delay: 0.96s; }
-
-    @keyframes dotPulse {
-      0%, 100% { opacity: 0.2; transform: scale(0.75); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-
-    /* Inline Dropdown Pill (Godly.Design) */
-    .inline-dd-wrap { position: relative; display: inline-block; }
-    .inline-dd-trigger {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-    .inline-dd-trigger:active { transform: scale(0.96); }
-    .inline-dd-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 170px;
-      border-radius: 20px;
-      padding: 6px;
-      z-index: 60;
-      opacity: 0;
-      transform: translateY(-8px) scale(0.94);
-      pointer-events: none;
-      transform-origin: top right;
-      transition: all 0.26s cubic-bezier(.22,1.25,.36,1);
-      box-shadow: var(--shadow-lg);
-    }
-    .inline-dd-menu.left { right: auto; left: 0; transform-origin: top left; }
-    .inline-dd-wrap.open .inline-dd-menu {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-    .inline-dd-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 13px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      background: transparent;
-      border: 0;
-      cursor: pointer;
-      transition: background 0.16s ease;
-      text-align: left;
-    }
-    .inline-dd-item:hover { background: var(--surface-inset); }
-    .inline-dd-item.active {
-      background: var(--accent-glow);
-      color: var(--accent-dark);
-      font-weight: 700;
-    }
-    html[data-theme="dark"] .inline-dd-item.active { color: var(--accent); }
-
-    /* Voice Recording & Playback Pill (PixPin) */
-    .voice-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 999px;
-      transition: all 0.35s cubic-bezier(.22,1.2,.36,1);
-    }
-    .wave-bars {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      height: 20px;
-      padding: 0 4px;
-    }
-    .wave-bars span {
-      width: 3px;
-      height: 6px;
-      border-radius: 3px;
-      background: #f43f5e;
-      animation: wave 0.75s infinite ease-in-out;
-    }
-    .wave-bars span:nth-child(2) { animation-delay: 0.1s; }
-    .wave-bars span:nth-child(3) { animation-delay: 0.2s; }
-    .wave-bars span:nth-child(4) { animation-delay: 0.3s; }
-    .wave-bars span:nth-child(5) { animation-delay: 0.4s; }
-    .wave-bars span:nth-child(6) { animation-delay: 0.5s; }
-    @keyframes wave {
-      0%, 100% { height: 5px; }
-      50% { height: 18px; }
-    }
-
-    /* Iridescent Send Button & Prism Active Dock (QCLAY & Yasin Shaker) */
-    .prism-btn {
-      position: relative;
-      border-radius: 50%;
-      background: var(--cta-bg);
-      color: var(--cta-text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      border: 0;
-      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.35);
-      transition: transform 0.18s ease, box-shadow 0.25s ease;
-    }
-    .prism-btn::before {
-      content: "";
-      position: absolute;
-      inset: -2px;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: conic-gradient(from 0deg, #10d484, #38bdf8, #a78bfa, #f472b6, #fbbf24, #10d484);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0.78;
-      pointer-events: none;
-    }
-    .prism-btn:active { transform: scale(0.92); }
-
-    /* Liquid Morphing Primary Button (PixPin) */
-    .morph-cta {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--cta-text);
-      background: var(--cta-bg);
-      border: 0;
-      cursor: pointer;
-      overflow: hidden;
-      box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.36);
-      transition: transform 0.2s cubic-bezier(.22,1.25,.36,1), box-shadow 0.25s ease;
-    }
-    .morph-cta::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(16, 212, 132, 0.35), transparent 65%);
-      opacity: 0.75;
-      pointer-events: none;
-    }
-    .morph-cta:hover { transform: translateY(-1px); }
-    .morph-cta:active { transform: scale(0.97); }
-
-    /* Glass 3-Mode Sliding Switch (Aleksei Budilov) */
-    .glass-switch {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 4px;
-      border-radius: 999px;
-      background: var(--surface-inset);
-      border: 1px solid var(--border);
-    }
-    .glass-switch-thumb {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 4px;
-      width: calc((100% - 8px) / 3);
-      border-radius: 999px;
-      background: var(--surface-solid);
-      box-shadow: var(--shadow-pill);
-      border: 1px solid var(--border-strong);
-      transition: transform 0.34s cubic-bezier(.22,1.25,.36,1);
-      pointer-events: none;
-    }
-    .glass-switch button {
-      position: relative;
-      z-index: 2;
-      border: 0;
-      background: transparent;
-      padding: 8px 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-    .glass-switch button.active { color: var(--text); font-weight: 700; }
-
-    /* Tactile Frequency Selector Pill (Pills.Design) */
-    .freq-pill {
-      border-radius: 26px;
-      padding: 10px 14px;
-      transition: all 0.32s cubic-bezier(.22,1.2,.36,1);
-    }
-
-    /* Radial Timer Dial (FeralUI) */
-    .dial-wrap {
-      position: relative;
-      width: 248px;
-      height: 248px;
-      margin: 0 auto;
-      touch-action: none;
-      user-select: none;
-    }
-    .dial-knob {
-      cursor: grab;
-      transition: r 0.15s ease;
-    }
-    .dial-knob:active { cursor: grabbing; }
-
-    /* Bottom Floating Liquid Glass Dock (optical clear glass matching reference) */
-    .dock-shell {
-      position: fixed;
-      left: 50%;
-      bottom: max(14px, env(safe-area-inset-bottom, 14px));
-      transform: translateX(-50%);
-      z-index: 50;
-      width: min(calc(100% - 24px), 440px);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 6px;
-      border-radius: 999px;
-      overflow: hidden;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.14) 100%) !important;
-      backdrop-filter: blur(4px) saturate(150%) contrast(104%);
-      -webkit-backdrop-filter: blur(4px) saturate(150%) contrast(104%);
-      border: 1.25px solid rgba(255, 255, 255, 0.68);
-      box-shadow:
-        0 18px 42px -14px rgba(15, 23, 42, 0.28),
-        0 2px 10px rgba(15, 23, 42, 0.08),
-        inset 0 2px 3px rgba(255, 255, 255, 0.88),
-        inset 0 -2px 5px rgba(255, 255, 255, 0.36),
-        inset 2px 0 6px rgba(56, 189, 248, 0.16),
-        inset -2px 0 6px rgba(255, 255, 255, 0.28);
-    }
-    .dock-shell::before {
-      content: "";
-      position: absolute;
-      inset: 1px;
-      border-radius: inherit;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 65% 42% at 62% 0%, rgba(56, 189, 248, 0.38), rgba(255, 255, 255, 0.42) 38%, transparent 72%),
-        radial-gradient(ellipse 50% 35% at 18% 100%, rgba(255, 255, 255, 0.35), transparent 70%);
-      opacity: 0.72;
-    }
-    .dock-shell::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      padding: 1.5px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(56,189,248,0.45) 28%, rgba(255,255,255,0.18) 55%, rgba(255,255,255,0.78) 100%);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-    }
-    html[data-theme="dark"] .dock-shell {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 20, 30, 0.06) 50%, rgba(255, 255, 255, 0.09) 100%) !important;
-      border: 1.25px solid rgba(255, 255, 255, 0.34);
-      box-shadow:
-        0 22px 48px -14px rgba(0, 0, 0, 0.68),
-        inset 0 2px 3px rgba(255, 255, 255, 0.46),
-        inset 0 -2px 5px rgba(255, 255, 255, 0.16),
-        inset 2px 0 8px rgba(56, 189, 248, 0.22);
-    }
-    .dock-btn {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 8px 6px;
-      border-radius: 999px;
-      border: 0;
-      background: transparent;
-      color: var(--text);
-      opacity: 0.72;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.25s ease, color 0.25s ease, background 0.3s ease, transform 0.22s ease, box-shadow 0.25s ease;
-    }
-    .dock-btn:active { transform: scale(0.94); }
-    .dock-btn.active {
-      opacity: 1;
-      color: #111622;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.28), inset 0 1px 1px rgba(255, 255, 255, 1);
-      animation: navFlutter 0.52s cubic-bezier(.22,1.2,.36,1);
-    }
-    html[data-theme="dark"] .dock-btn.active {
-      color: #0d111a;
-      background: rgba(248, 250, 252, 0.92);
-      box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.95);
-    }
-    .dock-btn.active svg {
-      animation: iconFlutter 0.55s cubic-bezier(.22,1.3,.36,1);
-    }
-    @keyframes navFlutter {
-      0% { transform: scale(0.92) translateY(2px); }
-      35% { transform: scale(1.06) translateY(-2.5px) rotate(-1.5deg); }
-      62% { transform: scale(0.98) translateY(1px) rotate(1.2deg); }
-      82% { transform: scale(1.02) translateY(-0.6px) rotate(-0.5deg); }
-      100% { transform: scale(1) translateY(0) rotate(0deg); }
-    }
-    @keyframes iconFlutter {
-      0% { transform: scale(0.88) rotate(-6deg); }
-      40% { transform: scale(1.16) rotate(5deg); }
-      70% { transform: scale(0.96) rotate(-2.5deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
-    /* Quick chips */
-    .ing-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(.22,1.25,.36,1);
-    }
-    .ing-chip:active { transform: scale(0.94); }
-    .ing-chip.selected {
-      background: var(--accent);
-      border-color: transparent;
-      color: #052619;
-      font-weight: 700;
-      box-shadow: 0 8px 20px -6px var(--accent-glow);
-    }
-
-    /* View fade-in */
-    .view-pane { display: none; animation: paneIn 0.28s cubic-bezier(.22,1,.36,1); }
-    .view-pane.active { display: block; }
-    @keyframes paneIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translate(-50%, -80px);
-      z-index: 90;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      background: var(--cta-bg);
-      color: var(--cta-text);
-      box-shadow: var(--shadow-lg);
-      transition: transform 0.34s cubic-bezier(.22,1.25,.36,1), opacity 0.25s ease;
-      opacity: 0;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-    .toast.show { transform: translate(-50%, 0); opacity: 1; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(10, 14, 22, 0.45);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
-    }
-    .modal-backdrop.open { display: flex; }
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; }
-    }
-    .modal-sheet {
-      width: 100%;
-      max-width: 480px;
-      max-height: 86vh;
-      overflow-y: auto;
-      border-radius: 30px;
-      padding: 20px;
-      animation: paneIn 0.28s cubic-bezier(.22,1,.36,1);
-    }
-
-    /* Monthly Meal Calendar Grid */
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
-    .cal-dow {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-soft);
-      padding: 4px 0;
-    }
-    .cal-day {
-      position: relative;
-      height: 40px;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.18s cubic-bezier(.22,1.25,.36,1);
-    }
-    .cal-day:hover { background: var(--surface-inset); }
-    .cal-day:active { transform: scale(0.92); }
-    .cal-day.today {
-      border-color: var(--accent);
-      color: var(--accent-dark);
-      font-weight: 800;
-    }
-    html[data-theme="dark"] .cal-day.today { color: var(--accent); }
-    .cal-day.selected {
-      background: var(--cta-bg);
-      color: var(--cta-text);
-      border-color: transparent;
-      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.35);
-    }
-    .cal-dot {
-      width: 4.5px;
-      height: 4.5px;
-      border-radius: 50%;
-      background: var(--accent);
-      position: absolute;
-      bottom: 5px;
-    }
-    .cal-day.selected .cal-dot { background: #35f5a6; }
-
-    /* Inline Voice-Reactive Halo directly on the black circle button (6664.mp4) */
-    #add-ing-btn.listening {
-      background: radial-gradient(circle at 35% 30%, rgba(124, 58, 237, 0.55), #0d0a1a 72%);
-      color: #ffffff;
-      box-shadow:
-        0 0 0 2px rgba(167, 139, 250, 0.65),
-        0 0 18px rgba(139, 92, 246, 0.65),
-        0 0 32px rgba(236, 72, 153, 0.42);
-      transform: scale(var(--mic-scale, 1));
-      transition: transform 0.08s ease-out, box-shadow 0.12s ease-out;
-    }
-    #add-ing-btn.listening::before {
-      inset: -3.5px;
-      padding: 2.5px;
-      background: conic-gradient(from 0deg, #67e8f9, #8b5cf6, #ec4899, #818cf8, #67e8f9);
-      opacity: 1;
-      animation: micRingSpin 2.4s linear infinite;
-    }
-    #add-ing-btn.listening::after {
-      content: "";
-      position: absolute;
-      inset: -10px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.52) 0%, rgba(236, 72, 153, 0.25) 48%, transparent 74%);
-      filter: blur(8px);
-      z-index: -1;
-      transform: scale(var(--mic-glow, 1));
-      pointer-events: none;
-    }
-    @keyframes micRingSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* Settings Dashboard — Stacked Palette Card (6668.jpg) */
-    .palette-stack {
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1.5px solid var(--border);
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(.22,1.25,.36,1), box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .palette-stack:active { transform: scale(0.97); }
-    .palette-stack.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-glow), 0 12px 26px -10px rgba(0, 0, 0, 0.25);
-    }
-    .palette-band {
-      height: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-    .swatch-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.65);
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
-      transition: transform 0.18s cubic-bezier(.22,1.3,.36,1), box-shadow 0.2s ease;
-    }
-    .swatch-dot:active { transform: scale(0.9); }
-    .swatch-dot.active {
-      transform: scale(1.12);
-      box-shadow: 0 0 0 3px var(--surface-solid), 0 0 0 5px var(--text);
-    }
-    .sound-chip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--surface-inset);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+    .glass-input {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       transition: all 0.2s ease;
     }
-    .sound-chip.active {
-      background: var(--cta-bg);
-      color: var(--cta-text);
-      border-color: transparent;
-    }
-    .settings-icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      color: var(--text);
-      transition: transform 0.2s ease;
-    }
-    .settings-icon-btn:active { transform: scale(0.92) rotate(18deg); }
-
-    /* Optional Emerald Depth full app theme from 6668.jpg */
-    html[data-palette="emerald"] {
-      --bg-a: #DAF1DE;
-      --bg-b: #8EB69B;
-      --surface: rgba(218, 241, 222, 0.76);
-      --surface-solid: #ebf7ed;
-      --surface-soft: rgba(218, 241, 222, 0.56);
-      --surface-inset: rgba(5, 31, 32, 0.08);
-      --border: rgba(22, 56, 50, 0.16);
-      --text: #051F20;
-      --text-muted: #163832;
-      --text-soft: #235347;
-      --accent: #235347;
-      --accent-dark: #0B2B26;
-      --accent-glow: rgba(35, 83, 71, 0.24);
-      --cta-bg: #051F20;
-      --cta-text: #DAF1DE;
-    }
-    html[data-theme="dark"][data-palette="emerald"] {
-      --bg-a: #051F20;
-      --bg-b: #0B2B26;
-      --surface: rgba(22, 56, 50, 0.72);
-      --surface-solid: #163832;
-      --surface-soft: rgba(11, 43, 38, 0.62);
-      --surface-inset: rgba(218, 241, 222, 0.09);
-      --border: rgba(142, 182, 155, 0.20);
-      --text: #DAF1DE;
-      --text-muted: #8EB69B;
-      --text-soft: #6e997d;
-      --accent: #8EB69B;
-      --accent-dark: #DAF1DE;
-      --accent-glow: rgba(142, 182, 155, 0.30);
-      --cta-bg: #DAF1DE;
-      --cta-text: #051F20;
-    }
-    html[data-palette="ocean"] {
-      --bg-a: #e8f1f8;
-      --bg-b: #cfe0ee;
-      --accent: #0284c7;
-      --accent-dark: #0369a1;
-      --accent-glow: rgba(2, 132, 199, 0.24);
-      --cta-bg: #0f2942;
-      --cta-text: #e0f2fe;
-    }
-    html[data-theme="dark"][data-palette="ocean"] {
-      --bg-a: #07131f;
-      --bg-b: #0f2336;
-      --accent: #38bdf8;
-      --accent-dark: #7dd3fc;
-      --accent-glow: rgba(56, 189, 248, 0.30);
-      --cta-bg: #e0f2fe;
-      --cta-text: #082032;
-    }
-    html[data-palette="terracotta"] {
-      --bg-a: #faf0e8;
-      --bg-b: #eed9c8;
-      --accent: #c2410c;
-      --accent-dark: #9a3412;
-      --accent-glow: rgba(194, 65, 12, 0.24);
-      --cta-bg: #3b1d12;
-      --cta-text: #ffedd5;
-    }
-    html[data-theme="dark"][data-palette="terracotta"] {
-      --bg-a: #1a100c;
-      --bg-b: #291812;
-      --accent: #fb923c;
-      --accent-dark: #fdba74;
-      --accent-glow: rgba(251, 146, 60, 0.30);
-      --cta-bg: #ffedd5;
-      --cta-text: #2a130b;
+    .glass-input:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Smooth Tab Indicator */
+    .tab-btn {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Formatted Recipe Typography */
+    .recipe-content h1,
+    .recipe-content h2,
+    .recipe-content h3 {
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-top: 1.15rem;
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+    }
+    .recipe-content h1 { font-size: 1.25rem; }
+    .recipe-content h2 { font-size: 1.1rem; }
+    .recipe-content h3 { font-size: 1rem; }
+    .recipe-content strong {
+      color: #a7f3d0;
+      font-weight: 600;
+    }
+    .recipe-content p {
+      margin-bottom: 0.6rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+    .recipe-content ul,
+    .recipe-content ol {
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .recipe-content li {
+      margin-bottom: 0.35rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+    .recipe-content ul li { list-style-type: disc; }
+    .recipe-content ol li { list-style-type: decimal; }
+
+    /* Fade-in Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.35s ease-out forwards;
+    }
+
+    /* Toast Notification */
+    #toast {
+      transition: all 0.3s ease;
+    }
   </style>
 </head>
-<body>
-  <div id="toast" class="toast"></div>
+<body class="relative pb-16">
+  <!-- Ambient Background Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
 
-  <main class="max-w-lg mx-auto px-4 pt-4 pb-28">
-    <!-- Top Header -->
-    <header class="flex items-center justify-between gap-2 mb-4">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-2xl grid place-items-center text-lg shadow-sm" style="background: linear-gradient(145deg, #10d484, #079d61); color:#042417;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-lg mx-auto px-4 pt-6 sm:pt-10">
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            AI Oshpaz
+          </h1>
+          <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            Pro
+          </span>
         </div>
-        <div class="truncate">
-          <div class="font-extrabold text-[17px] tracking-tight leading-tight">Oshxona<span style="color: var(--accent);">AI</span></div>
-          <div id="hdr-subtitle" class="text-[11.5px] font-medium" style="color: var(--text-muted);">Smart fridge chef</div>
-        </div>
+        <p class="text-sm text-slate-400 mt-0.5">
+          Istalgan taomning to‘liq va aniq retsepti
+        </p>
       </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Inline Language Dropdown (English Primary) -->
-        <div id="lang-dd" class="inline-dd-wrap">
-          <button id="lang-trigger" class="inline-dd-trigger glass" style="padding:6px 9px; font-size:12px;" type="button" aria-label="Change language">
-            <span id="lang-flag">🇺🇸</span>
-            <span id="lang-code">EN</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="inline-dd-menu glass">
-            <button type="button" class="inline-dd-item active" data-lang="en"><span>🇺🇸</span><span>English</span></button>
-            <button type="button" class="inline-dd-item" data-lang="uz"><span>🇺🇿</span><span>O‘zbekcha</span></button>
-            <button type="button" class="inline-dd-item" data-lang="ru"><span>🇷🇺</span><span>Русский</span></button>
-          </div>
-        </div>
-
-        <!-- Settings Dashboard Trigger -->
-        <button id="settings-open-btn" type="button" class="settings-icon-btn glass" aria-label="Open settings dashboard" title="Settings">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-        </button>
-
-        <!-- Sculpted Day/Night Theme Toggle -->
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
-          <svg class="theme-clouds" viewBox="0 0 68 36" fill="none">
-            <circle cx="48" cy="24" r="9" fill="white" fill-opacity="0.72"/>
-            <circle cx="57" cy="21" r="7" fill="white" fill-opacity="0.82"/>
-            <circle cx="40" cy="26" r="6" fill="white" fill-opacity="0.6"/>
-          </svg>
-          <svg class="theme-stars" viewBox="0 0 68 36" fill="none">
-            <circle cx="15" cy="11" r="1.4" fill="#e2e8f0"/>
-            <circle cx="24" cy="19" r="1.1" fill="#cbd5e1"/>
-            <circle cx="12" cy="24" r="1.3" fill="#93c5fd"/>
-            <circle cx="28" cy="9" r="1.2" fill="#f8fafc"/>
-          </svg>
-          <span class="theme-thumb"></span>
-        </button>
+      <div class="w-12 h-12 rounded-2xl glass flex items-center justify-center text-2xl shadow-lg">
+        🍳
       </div>
     </header>
 
-    <!-- VIEW 1: PANTRY (HOME) -->
-    <section id="view-pantry" class="view-pane active space-y-4">
-      <!-- Command Bar: Add Text + Voice Pill + Scan + Prism Send -->
-      <div class="glass rounded-[28px] p-2.5 space-y-2.5">
-        <div class="flex items-center gap-2">
-          <input id="ing-input" type="text" autocomplete="off"
-            placeholder="Add ingredient (e.g. chicken, rice)..."
-            class="flex-1 min-w-0 bg-transparent px-3 py-2 text-[14px] font-medium outline-none placeholder:text-[color:var(--text-soft)]" />
-          <button id="add-ing-btn" type="button" class="prism-btn w-10 h-10 shrink-0" aria-label="Voice or send">
-            <svg id="send-icon-arrow" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-            <svg id="send-icon-mic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
-          </button>
-        </div>
+    <!-- Mode Switcher Tabs -->
+    <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl glass mb-5" role="tablist">
+      <button
+        id="tabDish"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        onclick="switchTab('dish')"
+        class="tab-btn py-2.5 px-3 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25 flex items-center justify-center gap-1.5"
+      >
+        <span>🔍</span> Taom izlash
+      </button>
+      <button
+        id="tabFridge"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        onclick="switchTab('fridge')"
+        class="tab-btn py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5"
+      >
+        <span>🧊</span> Muzlatkich
+      </button>
+    </div>
 
-        <div class="flex items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--border);">
-          <div class="flex items-center gap-2">
-            <!-- Fridge Photo Scan (Simulated or Real Image Preview) -->
-            <label for="fridge-photo-input" class="flex items-center gap-1.5 px-3 py-2 rounded-full glass-soft text-[12.5px] font-semibold cursor-pointer">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-              <span id="scan-label">Scan</span>
-            </label>
-            <input id="fridge-photo-input" type="file" accept="image/*" class="hidden" />
-          </div>
-
-          <button id="surprise-btn" type="button" class="px-2.5 py-1.5 rounded-full text-[12px] font-semibold border-0 bg-transparent cursor-pointer" style="color: var(--text-muted);">
-            ✨ <span id="surprise-label">Demo</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Quick Fridge Ingredient Chips -->
-      <div class="glass rounded-[26px] p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 id="pantry-heading" class="text-[14px] font-bold">In your fridge</h2>
-          <span id="selected-count" class="text-[12px] font-semibold px-2.5 py-0.5 rounded-full" style="background: var(--surface-inset); color: var(--text-muted);">0 selected</span>
-        </div>
-        <div id="ing-chips" class="flex flex-wrap gap-2"></div>
-        <div id="custom-chips-wrap" class="hidden pt-2 border-t flex flex-wrap gap-1.5" style="border-color: var(--border);"></div>
-      </div>
-
-      <!-- Servings Segmented Pill + Primary Morphing CTA -->
-      <div class="glass rounded-[26px] p-3.5 space-y-3">
-        <div class="flex items-center justify-between gap-3">
-          <span id="servings-label" class="text-[13px] font-semibold" style="color: var(--text-muted);">Servings</span>
-          <div id="servings-pills" class="flex items-center gap-1.5 p-1 rounded-full" style="background: var(--surface-inset);">
-            <button type="button" data-srv="1" class="srv-btn w-9 h-8 rounded-full border-0 text-[13px] font-bold cursor-pointer">1</button>
-            <button type="button" data-srv="2" class="srv-btn w-9 h-8 rounded-full border-0 text-[13px] font-bold cursor-pointer">2</button>
-            <button type="button" data-srv="4" class="srv-btn w-9 h-8 rounded-full border-0 text-[13px] font-bold cursor-pointer">4</button>
-            <button type="button" data-srv="6" class="srv-btn w-9 h-8 rounded-full border-0 text-[13px] font-bold cursor-pointer">6</button>
-          </div>
-        </div>
-        <button id="cook-ai-btn" type="button" class="morph-cta">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-          <span id="cook-ai-label">Find AI Recipes</span>
+    <!-- Tab 1: Direct Dish Search Panel -->
+    <section id="panelDish" class="glass rounded-3xl p-4 sm:p-5 mb-5 animate-fade-in">
+      <label for="dishInput" class="block text-xs font-medium text-slate-300 mb-2">
+        Muzlatkichga qaramasdan, istalgan taom nomini yozing:
+      </label>
+      <div class="flex gap-2">
+        <input
+          id="dishInput"
+          type="text"
+          placeholder="Masalan: Ratatuy..."
+          autocomplete="off"
+          onkeydown="if(event.key === 'Enter') searchByDish()"
+          class="glass-input flex-1 rounded-2xl px-4 py-3 text-sm sm:text-base text-white placeholder-slate-500"
+        />
+        <button
+          id="dishSearchBtn"
+          type="button"
+          onclick="searchByDish()"
+          aria-label="Qidirish"
+          class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold px-5 py-3 rounded-2xl transition shadow-lg shadow-emerald-500/20 flex items-center justify-center"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 12h14" />
+          </svg>
         </button>
       </div>
-    </section>
 
-    <!-- VIEW 2: RECIPES -->
-    <section id="view-recipes" class="view-pane space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h1 id="recipes-heading" class="text-[20px] font-extrabold tracking-tight">Matched Recipes</h1>
-          <p id="recipes-sub" class="text-[12.5px] font-medium" style="color: var(--text-muted);">Ranked by your fridge ingredients</p>
-        </div>
-
-        <!-- Inline Cuisine Dropdown (Godly.Design) -->
-        <div id="cuisine-dd" class="inline-dd-wrap">
-          <button id="cuisine-trigger" class="inline-dd-trigger glass" type="button">
-            <span id="cuisine-flag">🌍</span>
-            <span id="cuisine-label">All</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      <!-- Quick-select Dish Chips -->
+      <div class="mt-3.5">
+        <span class="block text-[11px] text-slate-400 mb-2">Tezkor tanlov:</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="quickDish('Ratatuy')" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/25 hover:text-emerald-200 border border-white/10 hover:border-emerald-400/30 transition active:scale-95">
+            Ratatuy
           </button>
-          <div class="inline-dd-menu glass">
-            <button type="button" class="inline-dd-item active" data-cuisine="all"><span>🌍</span><span>All Cuisines</span></button>
-            <button type="button" class="inline-dd-item" data-cuisine="uzbek"><span>🇺🇿</span><span>Uzbek</span></button>
-            <button type="button" class="inline-dd-item" data-cuisine="italian"><span>🇮🇹</span><span>Italian</span></button>
-            <button type="button" class="inline-dd-item" data-cuisine="asian"><span>🇯🇵</span><span>Asian</span></button>
-            <button type="button" class="inline-dd-item" data-cuisine="quick"><span>🇺🇸</span><span>Fast &amp; Cozy</span></button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Frosted Glass 3-Mode Switch (Aleksei Budilov) -->
-      <div class="glass-switch" id="mode-switch">
-        <div id="mode-thumb" class="glass-switch-thumb"></div>
-        <button type="button" data-mode="all" class="active" id="mode-all">All</button>
-        <button type="button" data-mode="quick" id="mode-quick">Quick</button>
-        <button type="button" data-mode="healthy" id="mode-healthy">Healthy</button>
-      </div>
-
-      <div id="recipes-list" class="space-y-3"></div>
-    </section>
-
-    <!-- VIEW 3: RADIAL COOKING TIMER (FeralUI Timer Dial) -->
-    <section id="view-timer" class="view-pane space-y-4">
-      <div class="text-center">
-        <h1 id="timer-heading" class="text-[20px] font-extrabold tracking-tight">Kitchen Timer</h1>
-        <p id="timer-sub" class="text-[12.5px] font-medium" style="color: var(--text-muted);">Drag the dial to set cooking time</p>
-      </div>
-
-      <div class="glass rounded-[32px] p-5 space-y-5">
-        <!-- Expandable Pill Summary -->
-        <div class="flex items-center justify-center gap-2">
-          <button id="timer-pill-toggle" type="button" class="glass-soft inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full cursor-pointer">
-            <span class="w-2.5 h-2.5 rounded-full" id="timer-dot" style="background: var(--accent);"></span>
-            <span id="timer-pill-display" class="text-[17px] font-extrabold tabular-nums">15:00</span>
-            <span id="timer-state-text" class="text-[12px] font-semibold" style="color: var(--text-muted);">Ready</span>
+          <button type="button" onclick="quickDish('Palov')" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/25 hover:text-emerald-200 border border-white/10 hover:border-emerald-400/30 transition active:scale-95">
+            Palov
+          </button>
+          <button type="button" onclick="quickDish('Somsa')" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/25 hover:text-emerald-200 border border-white/10 hover:border-emerald-400/30 transition active:scale-95">
+            Somsa
+          </button>
+          <button type="button" onclick="quickDish('Borsh')" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/25 hover:text-emerald-200 border border-white/10 hover:border-emerald-400/30 transition active:scale-95">
+            Borsh
+          </button>
+          <button type="button" onclick="quickDish(&quot;Lag'mon&quot;)" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-emerald-500/25 hover:text-emerald-200 border border-white/10 hover:border-emerald-400/30 transition active:scale-95">
+            Lag'mon
           </button>
         </div>
+      </div>
+    </section>
 
-        <!-- Rotary Dial SVG -->
-        <div class="dial-wrap" id="dial-container">
-          <svg id="dial-svg" viewBox="0 0 248 248" class="w-full h-full">
-            <defs>
-              <linearGradient id="dialGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#10d484"/>
-                <stop offset="100%" stop-color="#3b82f6"/>
-              </linearGradient>
-            </defs>
-            <circle cx="124" cy="124" r="102" fill="var(--surface-solid)" stroke="var(--border)" stroke-width="1"/>
-            <circle cx="124" cy="124" r="88" fill="none" stroke="var(--surface-inset)" stroke-width="10"/>
-            <g id="dial-ticks"></g>
-            <circle id="dial-arc" cx="124" cy="124" r="88" fill="none" stroke="url(#dialGrad)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 124 124)"/>
-            <circle id="dial-knob" class="dial-knob" cx="124" cy="36" r="12" fill="#14171f" stroke="#ffffff" stroke-width="3"/>
+    <!-- Tab 2: Fridge Inventory Panel -->
+    <section id="panelFridge" class="hidden glass rounded-3xl p-4 sm:p-5 mb-5 animate-fade-in">
+      <label for="fridgeInput" class="block text-xs font-medium text-slate-300 mb-2">
+        Uyda bor masalliqlarni qo‘shing:
+      </label>
+      <div class="flex gap-2 mb-3">
+        <input
+          id="fridgeInput"
+          type="text"
+          placeholder="Masalan: kartoshka, tuxum..."
+          autocomplete="off"
+          onkeydown="if(event.key === 'Enter') addIngredient()"
+          class="glass-input flex-1 rounded-2xl px-4 py-3 text-sm sm:text-base text-white placeholder-slate-500"
+        />
+        <button
+          type="button"
+          onclick="addIngredient()"
+          aria-label="Masalliq qo'shish"
+          class="bg-white/15 hover:bg-white/25 active:scale-95 text-white font-bold px-5 py-3 rounded-2xl border border-white/15 transition text-lg leading-none"
+        >
+          +
+        </button>
+      </div>
+
+      <!-- Removable Ingredient Tags -->
+      <div id="ingredientTags" class="flex flex-wrap gap-2 mb-4 min-h-[32px]">
+        <span class="text-xs text-slate-500 italic py-1">Hozircha masalliq qo‘shilmagan...</span>
+      </div>
+
+      <button
+        id="fridgeSearchBtn"
+        type="button"
+        onclick="searchByFridge()"
+        class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-bold text-sm sm:text-base transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2"
+      >
+        <span>✨</span> AI Retsept topish
+      </button>
+    </section>
+
+    <!-- Loading State -->
+    <div id="loadingBox" class="hidden glass rounded-3xl p-8 text-center mb-5 animate-fade-in">
+      <div class="w-10 h-10 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+      <p class="text-sm font-medium text-emerald-200">AI Oshpaz retsept tayyorlamoqda...</p>
+      <p class="text-xs text-slate-400 mt-1">Biroz kuting, aniq o‘lchovlar yozilmoqda</p>
+    </div>
+
+    <!-- Error Message Box -->
+    <div id="errorBox" class="hidden rounded-2xl p-4 mb-5 bg-red-500/15 border border-red-400/30 text-red-200 text-sm flex items-start gap-2.5 animate-fade-in">
+      <span class="text-base leading-none mt-0.5">⚠️</span>
+      <span id="errorText" class="flex-1"></span>
+    </div>
+
+    <!-- Recipe Output Card -->
+    <article id="resultBox" class="hidden glass rounded-3xl p-5 sm:p-6 mb-8 animate-fade-in">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-3.5 mb-4">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl">🍽️</span>
+          <h2 id="resultTitle" class="text-base sm:text-lg font-bold text-emerald-300 truncate">
+            Retsept
+          </h2>
+        </div>
+        <button
+          id="copyBtn"
+          type="button"
+          onclick="copyRecipe()"
+          class="shrink-0 text-xs font-medium px-3.5 py-2 rounded-full bg-white/10 hover:bg-emerald-500/20 hover:text-emerald-200 border border-white/15 transition active:scale-95 flex items-center gap-1.5"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <div id="dial-time" class="text-[38px] font-extrabold tracking-tight tabular-nums leading-none">15:00</div>
-            <div id="dial-done-label" class="text-[12px] font-semibold mt-1.5" style="color: var(--text-muted);">Min : Sec</div>
-          </div>
-        </div>
-
-        <!-- Timer Controls -->
-        <div class="flex items-center justify-center gap-2.5">
-          <button id="timer-reset-btn" type="button" class="glass-soft px-5 py-3 rounded-full text-[13.5px] font-bold cursor-pointer">Reset</button>
-          <button id="timer-start-btn" type="button" class="px-8 py-3 rounded-full border-0 text-[13.5px] font-bold cursor-pointer shadow-lg" style="background: var(--blue); color: #ffffff;">Start</button>
-        </div>
-
-        <!-- Quick Presets -->
-        <div class="pt-2 border-t flex flex-wrap justify-center gap-2" style="border-color: var(--border);">
-          <button type="button" class="preset-btn ing-chip" data-min="3">🍵 Tea · 3m</button>
-          <button type="button" class="preset-btn ing-chip" data-min="7">🥚 Soft Egg · 7m</button>
-          <button type="button" class="preset-btn ing-chip" data-min="10">🍝 Pasta · 10m</button>
-          <button type="button" class="preset-btn ing-chip" data-min="25">🍚 Plov Steam · 25m</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: PLAN, SAVED & SHOPPING LIST (Pills.Design Frequency Selector) -->
-    <section id="view-plan" class="view-pane space-y-4">
-      <div>
-        <h1 id="plan-heading" class="text-[20px] font-extrabold tracking-tight">Meal Plan &amp; Lists</h1>
-        <p id="plan-sub" class="text-[12.5px] font-medium" style="color: var(--text-muted);">Schedule dinners &amp; track missing items</p>
+          Nusxa olish
+        </button>
       </div>
 
-      <!-- Frequency Selector Pill (Pills.Design) -->
-      <div class="glass freq-pill space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span id="freq-title" class="text-[13px] font-semibold" style="color: var(--text-muted);">Frequency</span>
-          <button id="freq-toggle" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-0 text-[13px] font-bold cursor-pointer" style="background: var(--surface-inset); color: var(--text);">
-            <span id="freq-summary">Weekly, Tue</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
-          </button>
-        </div>
-        <div id="freq-drawer" class="hidden space-y-2.5 pt-2 border-t" style="border-color: var(--border);">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" class="freq-opt px-3 py-1.5 rounded-full border-0 text-[12.5px] font-semibold cursor-pointer" data-freq="Daily">Daily</button>
-            <button type="button" class="freq-opt px-3 py-1.5 rounded-full border-0 text-[12.5px] font-semibold cursor-pointer" data-freq="Weekly">Weekly</button>
-            <button type="button" class="freq-opt px-3 py-1.5 rounded-full border-0 text-[12.5px] font-semibold cursor-pointer" data-freq="Monthly">Monthly</button>
-            <button type="button" id="freq-confirm" class="ml-auto w-8 h-8 rounded-full border-0 grid place-items-center cursor-pointer" style="background: var(--cta-bg); color: var(--cta-text);">✓</button>
-          </div>
-          <div id="days-row" class="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar"></div>
-        </div>
-      </div>
-
-      <!-- Monthly Calendar & Selected Day Meal (shown when Monthly is active) -->
-      <div id="monthly-cal-card" class="glass rounded-[28px] p-4 space-y-3 hidden">
-        <div class="flex items-center justify-between">
-          <button id="cal-prev-btn" type="button" class="w-8 h-8 rounded-full border-0 grid place-items-center cursor-pointer" style="background: var(--surface-inset); color: var(--text);" aria-label="Previous month">‹</button>
-          <div id="cal-month-title" class="text-[14.5px] font-extrabold tracking-tight">January 2027</div>
-          <button id="cal-next-btn" type="button" class="w-8 h-8 rounded-full border-0 grid place-items-center cursor-pointer" style="background: var(--surface-inset); color: var(--text);" aria-label="Next month">›</button>
-        </div>
-        <div id="cal-dows" class="cal-grid"></div>
-        <div id="cal-days" class="cal-grid"></div>
-
-        <!-- Selected Day Meal Detail -->
-        <div id="day-meal-panel" class="pt-3 border-t space-y-2.5" style="border-color: var(--border);"></div>
-      </div>
-
-      <!-- Saved Recipes -->
-      <div class="glass rounded-[26px] p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 id="saved-title" class="text-[14px] font-bold">Saved recipes</h2>
-          <span id="saved-count" class="text-[12px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--surface-inset); color: var(--text-muted);">0</span>
-        </div>
-        <div id="saved-list" class="space-y-2"></div>
-      </div>
-
-      <!-- Shopping List -->
-      <div class="glass rounded-[26px] p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 id="shop-title" class="text-[14px] font-bold">Shopping list</h2>
-          <button id="clear-shop-btn" type="button" class="text-[12px] font-semibold border-0 bg-transparent cursor-pointer" style="color: var(--danger);">Clear</button>
-        </div>
-        <div class="flex items-center gap-2">
-          <input id="shop-input" type="text" placeholder="Add item to buy..." class="flex-1 min-w-0 rounded-full px-3.5 py-2 text-[13px] outline-none border" style="background: var(--surface-inset); border-color: var(--border); color: var(--text);" />
-          <button id="add-shop-btn" type="button" class="px-4 py-2 rounded-full border-0 text-[12.5px] font-bold cursor-pointer" style="background: var(--cta-bg); color: var(--cta-text);">Add</button>
-        </div>
-        <div id="shop-list" class="space-y-1.5"></div>
-      </div>
-    </section>
+      <div id="resultContent" class="recipe-content text-sm sm:text-[15px]"></div>
+    </article>
   </main>
 
-  <!-- Bottom Floating Liquid Glass Dock -->
-  <nav class="dock-shell glass" aria-label="Primary navigation">
-    <button type="button" class="dock-btn active" data-tab="pantry">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span id="nav-pantry">Pantry</span>
-    </button>
-    <button type="button" class="dock-btn" data-tab="recipes">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Z"/><path d="M9 21h6"/></svg>
-      <span id="nav-recipes">Recipes</span>
-    </button>
-    <button type="button" class="dock-btn" data-tab="timer">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M9 2h6"/></svg>
-      <span id="nav-timer">Timer</span>
-    </button>
-    <button type="button" class="dock-btn" data-tab="plan">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span id="nav-plan">Plan</span>
-    </button>
-  </nav>
-
-  <!-- Settings Dashboard Modal (Theme Palettes, Button Colors, Sound Effects) -->
-  <div id="settings-modal" class="modal-backdrop">
-    <div class="modal-sheet glass space-y-5">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 id="set-title" class="font-extrabold text-[19px] tracking-tight">Settings</h2>
-          <p id="set-sub" class="text-[12px] font-medium" style="color: var(--text-muted);">Theme, button colors &amp; sounds</p>
-        </div>
-        <button id="settings-close-btn" type="button" class="w-9 h-9 rounded-full border-0 grid place-items-center cursor-pointer" style="background: var(--surface-inset); color: var(--text);">✕</button>
-      </div>
-
-      <!-- Theme Palettes (featuring Emerald Depth from 6668.jpg) -->
-      <div class="space-y-2.5">
-        <div id="set-theme-label" class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Theme Palette</div>
-        <div class="grid grid-cols-2 gap-2.5" id="palette-grid">
-          <button type="button" class="palette-stack p-0 bg-transparent text-left" data-palette="emerald">
-            <div class="palette-band" style="background:#051F20; color:#DAF1DE;"><span>Emerald</span><span>#051F20</span></div>
-            <div class="palette-band" style="background:#0B2B26; color:#8EB69B;"><span></span><span>#0B2B26</span></div>
-            <div class="palette-band" style="background:#163832; color:#8EB69B;"><span></span><span>#163832</span></div>
-            <div class="palette-band" style="background:#235347; color:#DAF1DE;"><span></span><span>#235347</span></div>
-            <div class="palette-band" style="background:#8EB69B; color:#051F20;"><span></span><span>#8EB69B</span></div>
-            <div class="palette-band" style="background:#DAF1DE; color:#051F20;"><span></span><span>#DAF1DE</span></div>
-          </button>
-
-          <button type="button" class="palette-stack p-0 bg-transparent text-left" data-palette="default">
-            <div class="palette-band" style="background:#14171f; color:#fff;"><span>Mint UI</span><span>#14171F</span></div>
-            <div class="palette-band" style="background:#079d61; color:#fff;"><span></span><span>#079D61</span></div>
-            <div class="palette-band" style="background:#10d484; color:#052619;"><span></span><span>#10D484</span></div>
-            <div class="palette-band" style="background:#a7f3d0; color:#052619;"><span></span><span>#A7F3D0</span></div>
-            <div class="palette-band" style="background:#e6ebf2; color:#111622;"><span></span><span>#E6EBF2</span></div>
-            <div class="palette-band" style="background:#f2f4f8; color:#111622;"><span></span><span>#F2F4F8</span></div>
-          </button>
-
-          <button type="button" class="palette-stack p-0 bg-transparent text-left" data-palette="ocean">
-            <div class="palette-band" style="background:#0f2942; color:#e0f2fe;"><span>Ocean</span><span>#0F2942</span></div>
-            <div class="palette-band" style="background:#0369a1; color:#fff;"><span></span><span>#0369A1</span></div>
-            <div class="palette-band" style="background:#0284c7; color:#fff;"><span></span><span>#0284C7</span></div>
-            <div class="palette-band" style="background:#38bdf8; color:#082032;"><span></span><span>#38BDF8</span></div>
-            <div class="palette-band" style="background:#cfe0ee; color:#0f2942;"><span></span><span>#CFE0EE</span></div>
-            <div class="palette-band" style="background:#e8f1f8; color:#0f2942;"><span></span><span>#E8F1F8</span></div>
-          </button>
-
-          <button type="button" class="palette-stack p-0 bg-transparent text-left" data-palette="terracotta">
-            <div class="palette-band" style="background:#3b1d12; color:#ffedd5;"><span>Clay</span><span>#3B1D12</span></div>
-            <div class="palette-band" style="background:#9a3412; color:#fff;"><span></span><span>#9A3412</span></div>
-            <div class="palette-band" style="background:#c2410c; color:#fff;"><span></span><span>#C2410C</span></div>
-            <div class="palette-band" style="background:#fb923c; color:#2a130b;"><span></span><span>#FB923C</span></div>
-            <div class="palette-band" style="background:#eed9c8; color:#3b1d12;"><span></span><span>#EED9C8</span></div>
-            <div class="palette-band" style="background:#faf0e8; color:#3b1d12;"><span></span><span>#FAF0E8</span></div>
-          </button>
-        </div>
-      </div>
-
-      <!-- Button Color Swatches -->
-      <div class="space-y-2.5">
-        <div id="set-btncolor-label" class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Button Colors</div>
-        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl" style="background: var(--surface-inset);" id="btn-swatch-row">
-          <button type="button" class="swatch-dot" data-btncolor="#051F20" style="background:#051F20;" title="Deep Pine"></button>
-          <button type="button" class="swatch-dot" data-btncolor="#235347" style="background:#235347;" title="Forest"></button>
-          <button type="button" class="swatch-dot" data-btncolor="#10d484" style="background:#10d484;" title="Mint"></button>
-          <button type="button" class="swatch-dot" data-btncolor="#0284c7" style="background:#0284c7;" title="Ocean"></button>
-          <button type="button" class="swatch-dot" data-btncolor="#c2410c" style="background:#c2410c;" title="Terracotta"></button>
-          <button type="button" class="swatch-dot" data-btncolor="#7c3aed" style="background:#7c3aed;" title="Violet"></button>
-        </div>
-      </div>
-
-      <!-- Sound Effects -->
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span id="set-sound-label" class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Sound Effects</span>
-          <button id="sound-enabled-toggle" type="button" class="px-3 py-1 rounded-full border-0 text-[12px] font-bold cursor-pointer" style="background: var(--accent); color:#052619;">ON</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2" id="sound-grid">
-          <button type="button" class="sound-chip" data-sound="pop"><span>🫧 Soft Pop</span><span>▶</span></button>
-          <button type="button" class="sound-chip" data-sound="crystal"><span>✨ Crystal</span><span>▶</span></button>
-          <button type="button" class="sound-chip" data-sound="wood"><span>🪵 Wood Tap</span><span>▶</span></button>
-          <button type="button" class="sound-chip" data-sound="retro"><span>🎮 Synth Blip</span><span>▶</span></button>
-        </div>
-        <div class="flex items-center gap-3 px-1 pt-1">
-          <span id="set-vol-label" class="text-[12px] font-semibold" style="color: var(--text-muted);">Volume</span>
-          <input id="sound-vol-slider" type="range" min="0" max="100" value="65" class="flex-1 accent-emerald-600 cursor-pointer" />
-          <span id="sound-vol-val" class="text-[12px] font-bold tabular-nums w-9 text-right">65%</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Recipe Detail Modal -->
-  <div id="recipe-modal" class="modal-backdrop">
-    <div id="recipe-modal-card" class="modal-sheet glass"></div>
+  <!-- Toast Notification (Replaces alert()) -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-emerald-500 text-slate-950 font-semibold text-xs shadow-xl opacity-0 pointer-events-none translate-y-4"
+  >
+    Retsept nusxalandi!
   </div>
 
   <script>
-    // ---------- I18N (English primary, Uzbek & Russian secondary) ----------
-    const I18N = {
-      en: {
-        flag: '🇺🇸', code: 'EN',
-        subtitle: 'Smart fridge chef',
-        botReady: 'READY', botThinking: 'THINKING', botActive: 'ACTIVE', botFocused: 'COOKING', botProud: 'DONE',
-        botIdle: "What’s inside your fridge today? Tap ingredients or speak to me.",
-        botThinkLine: 'Analyzing your ingredients and crafting the best dishes...',
-        botFoundLine: (n) => `Found ${n} tasty matches! Pick one to start cooking.`,
-        botScannedLine: 'Photo scanned! Added fresh items from your fridge.',
-        botVoiceLine: 'Heard you! Added your spoken ingredients.',
-        botTimerLine: 'Timer is running — I’ll chime when it’s ready!',
-        botDoneLine: 'Time’s up! Bon appétit!',
-        botTapLine: 'Need dinner ideas? Add 2–3 items and hit Find AI Recipes!',
-        inputPlaceholder: 'Add ingredient (e.g. chicken, rice)...',
-        voice: 'Voice', scan: 'Scan', demo: 'Demo',
-        pantryHeading: 'In your fridge',
-        selected: (n) => `${n} selected`,
-        servings: 'Servings',
-        cookAI: 'Find AI Recipes',
-        recipesHeading: 'Matched Recipes',
-        recipesSub: 'Ranked by your fridge ingredients',
-        allCuisines: 'All', uzbek: 'Uzbek', italian: 'Italian', asian: 'Asian', quickC: 'Fast & Cozy',
-        modeAll: 'All', modeQuick: 'Quick', modeHealthy: 'Healthy',
-        timerHeading: 'Kitchen Timer',
-        timerSub: 'Drag the dial to set cooking time',
-        ready: 'Ready', running: 'Running', paused: 'Paused', finished: 'Done!',
-        start: 'Start', pause: 'Pause', reset: 'Reset',
-        planHeading: 'Meal Plan & Lists',
-        planSub: 'Schedule dinners & track missing items',
-        frequency: 'Frequency',
-        savedTitle: 'Saved recipes',
-        shopTitle: 'Shopping list',
-        clear: 'Clear',
-        shopPlaceholder: 'Add item to buy...',
-        add: 'Add',
-        navPantry: 'Pantry', navRecipes: 'Recipes', navTimer: 'Timer', navPlan: 'Plan',
-        match: 'match', min: 'min', kcal: 'kcal', missing: 'Missing', allSet: 'All ingredients ready!',
-        addMissing: 'Add missing to list', startTimer: 'Start Timer', steps: 'Steps', ingredients: 'Ingredients',
-        save: 'Save', saved: 'Saved', close: 'Close', noSaved: 'No saved recipes yet. Tap the heart on any dish.',
-        noShop: 'Your shopping list is clean.',
-        mealForDay: 'Meal for this day', noMealPlanned: 'No dish planned yet — pick one below:',
-        pickDish: 'Assign dish', openRecipe: 'Open', removeMeal: 'Remove', customMealPlaceholder: 'Or write custom dish...',
-        months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
-        monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-        dows: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
-      },
-      uz: {
-        flag: '🇺🇿', code: 'UZ',
-        subtitle: 'Aqlli oshxona yordamchisi',
-        botReady: 'TAYYOR', botThinking: 'TAHLIL', botActive: 'FAOL', botFocused: 'PISHIRMOQDA', botProud: 'TAYYOR',
-        botIdle: 'Bugun muzlatkichingizda nimalar bor? Tanlang yoki ovozli ayting.',
-        botThinkLine: 'Masalliqlarni tahlil qilib, eng zo‘r retseptlarni tanlayapman...',
-        botFoundLine: (n) => `${n} ta mos taom topildi! Istalganini tanlang.`,
-        botScannedLine: 'Rasm tekshirildi! Topilgan masalliqlar qo‘shildi.',
-        botVoiceLine: 'Eshitdim! Aytgan masalliqlaringiz qo‘shildi.',
-        botTimerLine: 'Taymer ishlamoqda — tayyor bo‘lsa xabar beraman!',
-        botDoneLine: 'Vaqt tugadi! Yoqimli ishtaha!',
-        botTapLine: '2–3 ta masalliq tanlab «AI Retseptlar»ni bosing!',
-        inputPlaceholder: 'Masalliq qo‘shing (masalan: tovuq, guruch)...',
-        voice: 'Ovoz', scan: 'Skan', demo: 'Demo',
-        pantryHeading: 'Muzlatkichda bor',
-        selected: (n) => `${n} ta tanlandi`,
-        servings: 'Porsiya',
-        cookAI: 'AI Retseptlarni topish',
-        recipesHeading: 'Mos retseptlar',
-        recipesSub: 'Muzlatkichdagi masalliqlarga qarab tartiblangan',
-        allCuisines: 'Hammasi', uzbek: 'Milliy', italian: 'Italyan', asian: 'Osiyo', quickC: 'Tezkor',
-        modeAll: 'Hammasi', modeQuick: 'Tezkor', modeHealthy: 'Foydali',
-        timerHeading: 'Oshxona taymeri',
-        timerSub: 'Vaqtni belgilash uchun doirani aylantiring',
-        ready: 'Tayyor', running: 'Ishlamoqda', paused: 'Pauza', finished: 'Tugadi!',
-        start: 'Boshlash', pause: 'Pauza', reset: 'Qayta',
-        planHeading: 'Menyu va ro‘yxatlar',
-        planSub: 'Haftalik reja va xarid ro‘yxati',
-        frequency: 'Takroriylik',
-        savedTitle: 'Saqlangan retseptlar',
-        shopTitle: 'Bozor ro‘yxati',
-        clear: 'Tozalash',
-        shopPlaceholder: 'Xarid qo‘shing...',
-        add: 'Qo‘shish',
-        navPantry: 'Ombor', navRecipes: 'Retseptlar', navTimer: 'Taymer', navPlan: 'Reja',
-        match: 'mos', min: 'daq', kcal: 'kkal', missing: 'Yetishmaydi', allSet: 'Hamma masalliq bor!',
-        addMissing: 'Kamini ro‘yxatga qo‘shish', startTimer: 'Taymerni yoqish', steps: 'Bosqichlar', ingredients: 'Masalliqlar',
-        save: 'Saqlash', saved: 'Saqlandi', close: 'Yopish', noSaved: 'Hozircha saqlangan retsept yo‘q.',
-        noShop: 'Xarid ro‘yxati bo‘sh.',
-        mealForDay: 'Shu kungi taom', noMealPlanned: 'Hali taom tanlanmagan — quyidan tanlang:',
-        pickDish: 'Taom tanlash', openRecipe: 'Ochish', removeMeal: 'Olib tashlash', customMealPlaceholder: 'Yoki boshqa taom yozing...',
-        months: ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'],
-        monthsShort: ['Yan','Fev','Mar','Apr','May','Iyn','Iyl','Avg','Sen','Okt','Noy','Dek'],
-        dows: ['Du','Se','Ch','Pa','Ju','Sh','Ya']
-      },
-      ru: {
-        flag: '🇷🇺', code: 'RU',
-        subtitle: 'Умный шеф-повар',
-        botReady: 'ГОТОВ', botThinking: 'ДУМАЮ', botActive: 'АКТИВЕН', botFocused: 'ГОТОВКА', botProud: 'ГОТОВО',
-        botIdle: 'Что есть в холодильнике? Выберите продукты или скажите голосом.',
-        botThinkLine: 'Анализирую продукты и подбираю лучшие рецепты...',
-        botFoundLine: (n) => `Нашлось ${n} подходящих блюд! Выберите любое.`,
-        botScannedLine: 'Фото проверено! Свежие продукты добавлены.',
-        botVoiceLine: 'Принято! Голосовые продукты добавлены.',
-        botTimerLine: 'Таймер запущен — подам сигнал, когда будет готово!',
-        botDoneLine: 'Время вышло! Приятного аппетита!',
-        botTapLine: 'Выберите 2–3 продукта и нажмите «Найти AI рецепты»!',
-        inputPlaceholder: 'Добавить продукт (курица, рис)...',
-        voice: 'Голос', scan: 'Скан', demo: 'Демо',
-        pantryHeading: 'В холодильнике',
-        selected: (n) => `Выбрано: ${n}`,
-        servings: 'Порции',
-        cookAI: 'Найти AI рецепты',
-        recipesHeading: 'Подходящие рецепты',
-        recipesSub: 'Отсортировано по вашим продуктам',
-        allCuisines: 'Все', uzbek: 'Узбекская', italian: 'Итальянская', asian: 'Азиатская', quickC: 'Быстро',
-        modeAll: 'Все', modeQuick: 'Быстро', modeHealthy: 'ПП',
-        timerHeading: 'Кухонный таймер',
-        timerSub: 'Поверните кольцо, чтобы задать время',
-        ready: 'Готов', running: 'Идёт', paused: 'Пауза', finished: 'Готово!',
-        start: 'Старт', pause: 'Пауза', reset: 'Сброс',
-        planHeading: 'План и списки',
-        planSub: 'Меню на неделю и список покупок',
-        frequency: 'Частота',
-        savedTitle: 'Сохранённые рецепты',
-        shopTitle: 'Список покупок',
-        clear: 'Очистить',
-        shopPlaceholder: 'Добавить покупку...',
-        add: 'Добавить',
-        navPantry: 'Продукты', navRecipes: 'Рецепты', navTimer: 'Таймер', navPlan: 'План',
-        match: 'совп.', min: 'мин', kcal: 'ккал', missing: 'Не хватает', allSet: 'Всё в наличии!',
-        addMissing: 'Добавить в список', startTimer: 'Запустить таймер', steps: 'Шаги', ingredients: 'Ингредиенты',
-        save: 'Сохранить', saved: 'Сохранено', close: 'Закрыть', noSaved: 'Нет сохранённых рецептов.',
-        noShop: 'Список покупок пуст.',
-        mealForDay: 'Блюдо на этот день', noMealPlanned: 'Блюдо ещё не выбрано — выберите ниже:',
-        pickDish: 'Выбрать блюдо', openRecipe: 'Открыть', removeMeal: 'Убрать', customMealPlaceholder: 'Или напишите своё блюдо...',
-        months: ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
-        monthsShort: ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'],
-        dows: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс']
-      }
-    };
+    // Application State
+    let fridgeItems = ["kartoshka", "piyoz", "tuxum"];
+    let lastRecipeText = "";
+    let isLoading = false;
 
-    const QUICK_INGREDIENTS = [
-      { id: 'eggs', label: 'Eggs', emoji: '🥚' },
-      { id: 'tomato', label: 'Tomato', emoji: '🍅' },
-      { id: 'onion', label: 'Onion', emoji: '🧅' },
-      { id: 'potato', label: 'Potato', emoji: '🥔' },
-      { id: 'chicken', label: 'Chicken', emoji: '🍗' },
-      { id: 'beef', label: 'Beef', emoji: '🥩' },
-      { id: 'rice', label: 'Rice', emoji: '🍚' },
-      { id: 'carrot', label: 'Carrot', emoji: '🥕' },
-      { id: 'pasta', label: 'Pasta', emoji: '🍝' },
-      { id: 'cheese', label: 'Cheese', emoji: '🧀' },
-      { id: 'garlic', label: 'Garlic', emoji: '🧄' },
-      { id: 'pepper', label: 'Bell pepper', emoji: '🫑' },
-      { id: 'cucumber', label: 'Cucumber', emoji: '🥒' },
-      { id: 'avocado', label: 'Avocado', emoji: '🥑' },
-      { id: 'bread', label: 'Bread', emoji: '🍞' }
-    ];
+    // Gemini API Configuration (Runtime key is automatically injected when empty)
+    const apiKey = "";
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
-    const RECIPES = [
-      {
-        id: 'tashkent-plov',
-        title: 'Quick Tashkent Plov',
-        emoji: '🍚',
-        cuisine: 'uzbek',
-        tags: ['classic'],
-        time: 35,
-        kcal: 540,
-        ingredients: ['rice', 'beef', 'carrot', 'onion', 'garlic'],
-        amounts: { rice: '180g', beef: '140g', carrot: '120g', onion: '1', garlic: '3 cloves' },
-        steps: [
-          'Slice onion and julienne carrots evenly.',
-          'Sear beef until deeply browned, then add onion and carrot.',
-          'Pour hot water, simmer gently with garlic and cumin.',
-          'Add rinsed rice on top, cook uncovered until absorbed, then steam 15 min.'
-        ]
-      },
-      {
-        id: 'shakshuka',
-        title: 'Golden Tomato Eggs',
-        emoji: '🍳',
-        cuisine: 'quick',
-        tags: ['quick', 'healthy'],
-        time: 12,
-        kcal: 290,
-        ingredients: ['eggs', 'tomato', 'onion', 'pepper', 'garlic'],
-        amounts: { eggs: '3', tomato: '2', onion: '½', pepper: '½', garlic: '2 cloves' },
-        steps: [
-          'Sauté diced onion, bell pepper, and garlic in olive oil for 3 min.',
-          'Add chopped tomatoes and simmer until thickened.',
-          'Make wells, crack eggs inside, cover for 4–5 min until set.',
-          'Serve warm with toasted bread.'
-        ]
-      },
-      {
-        id: 'chicken-pasta',
-        title: 'Creamy Garlic Chicken Pasta',
-        emoji: '🍝',
-        cuisine: 'italian',
-        tags: ['quick'],
-        time: 20,
-        kcal: 480,
-        ingredients: ['pasta', 'chicken', 'cheese', 'garlic', 'tomato'],
-        amounts: { pasta: '150g', chicken: '140g', cheese: '50g', garlic: '2 cloves', tomato: '1' },
-        steps: [
-          'Boil pasta in salted water until al dente; save a splash of pasta water.',
-          'Pan-sear seasoned chicken strips until golden.',
-          'Toss in garlic and diced tomato for 2 min.',
-          'Combine pasta, splash of water, and grated cheese until glossy.'
-        ]
-      },
-      {
-        id: 'fresh-salad',
-        title: 'Crisp Avocado Garden Bowl',
-        emoji: '🥗',
-        cuisine: 'quick',
-        tags: ['quick', 'healthy'],
-        time: 8,
-        kcal: 260,
-        ingredients: ['avocado', 'cucumber', 'tomato', 'onion', 'eggs'],
-        amounts: { avocado: '1', cucumber: '1', tomato: '1', onion: '¼', eggs: '2 boiled' },
-        steps: [
-          'Soft-boil eggs for 7 minutes and cool in cold water.',
-          'Chop cucumber, tomato, avocado, and thin onion slices.',
-          'Arrange in a bowl, top with halved eggs.',
-          'Drizzle olive oil, lemon juice, salt, and black pepper.'
-        ]
-      },
-      {
-        id: 'chicken-rice-bowl',
-        title: 'Teriyaki-Style Chicken Rice',
-        emoji: '🍱',
-        cuisine: 'asian',
-        tags: ['quick', 'healthy'],
-        time: 18,
-        kcal: 430,
-        ingredients: ['chicken', 'rice', 'carrot', 'garlic', 'cucumber'],
-        amounts: { chicken: '150g', rice: '140g', carrot: '1', garlic: '2 cloves', cucumber: '½' },
-        steps: [
-          'Cook rice until fluffy and warm.',
-          'Stir-fry bite-sized chicken with garlic until caramelized.',
-          'Toss shredded carrot quickly to keep crunch.',
-          'Serve over rice with crisp cucumber ribbons.'
-        ]
-      },
-      {
-        id: 'potato-skillet',
-        title: 'Crispy Potato & Cheese Skillet',
-        emoji: '🥘',
-        cuisine: 'uzbek',
-        tags: ['classic'],
-        time: 25,
-        kcal: 460,
-        ingredients: ['potato', 'onion', 'eggs', 'cheese', 'garlic'],
-        amounts: { potato: '2 large', onion: '1', eggs: '2', cheese: '60g', garlic: '2 cloves' },
-        steps: [
-          'Cube potatoes finely and crisp them in a hot skillet for 12 min.',
-          'Add sliced onion and garlic until sweet and golden.',
-          'Crack eggs over the potatoes and scatter cheese.',
-          'Cover for 3 min until cheese melts bubbling hot.'
-        ]
-      },
-      {
-        id: 'bruschetta-toast',
-        title: 'Roasted Tomato Garlic Toast',
-        emoji: '🍞',
-        cuisine: 'italian',
-        tags: ['quick', 'healthy'],
-        time: 10,
-        kcal: 240,
-        ingredients: ['bread', 'tomato', 'garlic', 'cheese'],
-        amounts: { bread: '3 slices', tomato: '2', garlic: '1 clove', cheese: '40g' },
-        steps: [
-          'Toast bread slices until crisp around the edges.',
-          'Rub warm toast lightly with a raw garlic clove.',
-          'Top with chopped tomatoes and shaved cheese.',
-          'Finish with salt, pepper, and a drizzle of olive oil.'
-        ]
-      },
-      {
-        id: 'chicken-stirfry',
-        title: 'Wok Chicken & Veggie Toss',
-        emoji: '🥢',
-        cuisine: 'asian',
-        tags: ['quick', 'healthy'],
-        time: 15,
-        kcal: 340,
-        ingredients: ['chicken', 'pepper', 'carrot', 'onion', 'garlic'],
-        amounts: { chicken: '160g', pepper: '1', carrot: '1', onion: '½', garlic: '2 cloves' },
-        steps: [
-          'Slice chicken, bell pepper, carrot, and onion thinly.',
-          'High-heat sear chicken for 4 min and set aside.',
-          'Flash-fry vegetables and garlic for 3–4 min.',
-          'Return chicken to wok, glaze for 1 min, and serve hot.'
-        ]
-      }
-    ];
-
-    // ---------- STATE ----------
-    let state = {
-      lang: 'en',
-      theme: 'light',
-      activeTab: 'pantry',
-      selectedIngredients: new Set(['eggs', 'tomato', 'onion', 'chicken', 'rice']),
-      customIngredients: [],
-      servings: 2,
-      cuisineFilter: 'all',
-      modeFilter: 'all',
-      savedIds: ['shakshuka'],
-      shoppingList: [
-        { id: 1, name: 'Fresh herbs', done: false },
-        { id: 2, name: 'Olive oil', done: true }
-      ],
-      frequency: 'Weekly',
-      selectedDay: 'Tue',
-      freqOpen: false,
-      calYear: new Date().getFullYear(),
-      calMonth: new Date().getMonth(),
-      selectedDateKey: '',
-      monthlyPlan: {},
-      palette: 'default',
-      buttonColor: '',
-      soundEnabled: true,
-      soundPack: 'pop',
-      soundVolume: 65,
-      timerTotalSec: 15 * 60,
-      timerLeftSec: 15 * 60,
-      timerRunning: false,
-      timerInterval: null
-    };
-
-    try {
-      const saved = JSON.parse(localStorage.getItem('oshxona_ai_state_v1') || 'null');
-      if (saved) {
-        state.lang = saved.lang || 'en';
-        state.theme = saved.theme || 'light';
-        state.savedIds = Array.isArray(saved.savedIds) ? saved.savedIds : state.savedIds;
-        state.shoppingList = Array.isArray(saved.shoppingList) ? saved.shoppingList : state.shoppingList;
-        state.frequency = saved.frequency || 'Weekly';
-        state.selectedDay = saved.selectedDay || 'Tue';
-        if (saved.monthlyPlan && typeof saved.monthlyPlan === 'object') state.monthlyPlan = saved.monthlyPlan;
-        if (saved.palette) state.palette = saved.palette;
-        if (saved.buttonColor !== undefined) state.buttonColor = saved.buttonColor;
-        if (typeof saved.soundEnabled === 'boolean') state.soundEnabled = saved.soundEnabled;
-        if (saved.soundPack) state.soundPack = saved.soundPack;
-        if (typeof saved.soundVolume === 'number') state.soundVolume = saved.soundVolume;
-      }
-    } catch (_) {}
-
-    function dateKeyOf(y, m, d) {
-      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    }
-    const _now = new Date();
-    const _todayKey = dateKeyOf(_now.getFullYear(), _now.getMonth(), _now.getDate());
-    if (!state.selectedDateKey) state.selectedDateKey = _todayKey;
-    if (!Object.keys(state.monthlyPlan).length) {
-      state.monthlyPlan[_todayKey] = 'shakshuka';
-      const _tmr = new Date(_now.getFullYear(), _now.getMonth(), _now.getDate() + 1);
-      state.monthlyPlan[dateKeyOf(_tmr.getFullYear(), _tmr.getMonth(), _tmr.getDate())] = 'tashkent-plov';
-      const _d3 = new Date(_now.getFullYear(), _now.getMonth(), _now.getDate() + 3);
-      state.monthlyPlan[dateKeyOf(_d3.getFullYear(), _d3.getMonth(), _d3.getDate())] = 'chicken-pasta';
-    }
-
-    function persist() {
-      try {
-        localStorage.setItem('oshxona_ai_state_v1', JSON.stringify({
-          lang: state.lang,
-          theme: state.theme,
-          savedIds: state.savedIds,
-          shoppingList: state.shoppingList,
-          frequency: state.frequency,
-          selectedDay: state.selectedDay,
-          monthlyPlan: state.monthlyPlan,
-          palette: state.palette,
-          buttonColor: state.buttonColor,
-          soundEnabled: state.soundEnabled,
-          soundPack: state.soundPack,
-          soundVolume: state.soundVolume
-        }));
-      } catch (_) {}
-    }
-
-    const $ = (id) => document.getElementById(id);
-    const t = () => I18N[state.lang] || I18N.en;
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = $('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    // ---------- BOT REMOVED (safe no-op) ----------
-    function setBotMood() {}
-
-    // ---------- THEME ----------
-    function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme);
-    }
-    $('theme-toggle').addEventListener('click', () => {
-      state.theme = state.theme === 'light' ? 'dark' : 'light';
-      applyTheme();
-    applyAppearanceSettings();
-      persist();
+    // Initialize default fridge tags on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTags();
     });
 
-    // ---------- DROPDOWNS ----------
-    function setupDropdown(wrapId, triggerId) {
-      const wrap = $(wrapId);
-      const trigger = $(triggerId);
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        document.querySelectorAll('.inline-dd-wrap.open').forEach(w => {
-          if (w !== wrap) w.classList.remove('open');
-        });
-        wrap.classList.toggle('open');
-      });
-    }
-    setupDropdown('lang-dd', 'lang-trigger');
-    setupDropdown('cuisine-dd', 'cuisine-trigger');
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.inline-dd-wrap.open').forEach(w => w.classList.remove('open'));
-    });
-
-    document.querySelectorAll('#lang-dd .inline-dd-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.lang = btn.dataset.lang;
-        document.querySelectorAll('#lang-dd .inline-dd-item').forEach(b => b.classList.toggle('active', b === btn));
-        $('lang-dd').classList.remove('open');
-        applyLanguage();
-        persist();
-      });
-    });
-
-    document.querySelectorAll('#cuisine-dd .inline-dd-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.cuisineFilter = btn.dataset.cuisine;
-        document.querySelectorAll('#cuisine-dd .inline-dd-item').forEach(b => b.classList.toggle('active', b === btn));
-        const flag = btn.querySelector('span').textContent;
-        $('cuisine-flag').textContent = flag;
-        const map = { all: t().allCuisines, uzbek: t().uzbek, italian: t().italian, asian: t().asian, quick: t().quickC };
-        $('cuisine-label').textContent = map[state.cuisineFilter] || t().allCuisines;
-        $('cuisine-dd').classList.remove('open');
-        renderRecipes();
-      });
-    });
-
-    // ---------- LANGUAGE APPLY ----------
-    function applyLanguage() {
-      const L = t();
-      $('lang-flag').textContent = L.flag;
-      $('lang-code').textContent = L.code;
-      document.documentElement.setAttribute('lang', state.lang);
-      $('hdr-subtitle').textContent = L.subtitle;
-      $('ing-input').placeholder = L.inputPlaceholder;
-      $('scan-label').textContent = L.scan;
-      $('surprise-label').textContent = L.demo;
-      $('pantry-heading').textContent = L.pantryHeading;
-      $('selected-count').textContent = L.selected(state.selectedIngredients.size + state.customIngredients.length);
-      $('servings-label').textContent = L.servings;
-      $('cook-ai-label').textContent = L.cookAI;
-      $('recipes-heading').textContent = L.recipesHeading;
-      $('recipes-sub').textContent = L.recipesSub;
-      const cmap = { all: L.allCuisines, uzbek: L.uzbek, italian: L.italian, asian: L.asian, quick: L.quickC };
-      $('cuisine-label').textContent = cmap[state.cuisineFilter];
-      $('mode-all').textContent = L.modeAll;
-      $('mode-quick').textContent = L.modeQuick;
-      $('mode-healthy').textContent = L.modeHealthy;
-      $('timer-heading').textContent = L.timerHeading;
-      $('timer-sub').textContent = L.timerSub;
-      $('timer-reset-btn').textContent = L.reset;
-      $('timer-start-btn').textContent = state.timerRunning ? L.pause : L.start;
-      $('timer-state-text').textContent = state.timerRunning ? L.running : L.ready;
-      $('plan-heading').textContent = L.planHeading;
-      $('plan-sub').textContent = L.planSub;
-      $('freq-title').textContent = L.frequency;
-      $('saved-title').textContent = L.savedTitle;
-      $('shop-title').textContent = L.shopTitle;
-      $('clear-shop-btn').textContent = L.clear;
-      $('shop-input').placeholder = L.shopPlaceholder;
-      $('add-shop-btn').textContent = L.add;
-      $('nav-pantry').textContent = L.navPantry;
-      $('nav-recipes').textContent = L.navRecipes;
-      $('nav-timer').textContent = L.navTimer;
-      $('nav-plan').textContent = L.navPlan;
-      renderRecipes();
-      renderPlan();
-    }
-
-    // ---------- NAVIGATION ----------
+    /**
+     * Switch between "Taom izlash" and "Muzlatkich" tabs
+     */
     function switchTab(tab) {
-      state.activeTab = tab;
-      document.querySelectorAll('.view-pane').forEach(p => p.classList.toggle('active', p.id === `view-${tab}`));
-      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      if (tab === 'recipes') renderRecipes();
-      if (tab === 'plan') renderPlan();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const isDish = tab === "dish";
+
+      document.getElementById("panelDish").classList.toggle("hidden", !isDish);
+      document.getElementById("panelFridge").classList.toggle("hidden", isDish);
+
+      const tabDish = document.getElementById("tabDish");
+      const tabFridge = document.getElementById("tabFridge");
+
+      tabDish.setAttribute("aria-selected", String(isDish));
+      tabFridge.setAttribute("aria-selected", String(!isDish));
+
+      const activeClass =
+        "tab-btn py-2.5 px-3 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25 flex items-center justify-center gap-1.5";
+      const inactiveClass =
+        "tab-btn py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white flex items-center justify-center gap-1.5";
+
+      tabDish.className = isDish ? activeClass : inactiveClass;
+      tabFridge.className = !isDish ? activeClass : inactiveClass;
     }
-    document.querySelectorAll('.dock-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
 
-    // ---------- PANTRY INGREDIENTS ----------
-    function renderIngredients() {
-      const wrap = $('ing-chips');
-      wrap.innerHTML = QUICK_INGREDIENTS.map(item => {
-        const sel = state.selectedIngredients.has(item.id);
-        return `<button type="button" class="ing-chip ${sel ? 'selected' : ''}" data-ing="${item.id}">
-          <span>${item.emoji}</span><span>${item.label}</span>
-        </button>`;
-      }).join('');
-      wrap.querySelectorAll('[data-ing]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.ing;
-          if (state.selectedIngredients.has(id)) state.selectedIngredients.delete(id);
-          else state.selectedIngredients.add(id);
-          renderIngredients();
-          renderRecipes();
-          setBotMood('happy', t().botActive, null, 1100);
-        });
-      });
+    /**
+     * Quick-select a dish chip and immediately trigger search
+     */
+    function quickDish(name) {
+      document.getElementById("dishInput").value = name;
+      searchByDish();
+    }
 
-      const customWrap = $('custom-chips-wrap');
-      if (state.customIngredients.length) {
-        customWrap.classList.remove('hidden');
-        customWrap.innerHTML = state.customIngredients.map((name, i) => `
-          <button type="button" class="ing-chip selected" data-rm-custom="${i}">
-            <span>🌿</span><span>${name}</span><span class="opacity-70 ml-0.5">×</span>
-          </button>
-        `).join('');
-        customWrap.querySelectorAll('[data-rm-custom]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.customIngredients.splice(Number(btn.dataset.rmCustom), 1);
-            renderIngredients();
-          });
-        });
-      } else {
-        customWrap.classList.add('hidden');
+    /**
+     * Show/hide loading indicator and disable controls
+     */
+    function setLoading(loading) {
+      isLoading = loading;
+      document.getElementById("loadingBox").classList.toggle("hidden", !loading);
+      document.getElementById("dishSearchBtn").disabled = loading;
+      document.getElementById("fridgeSearchBtn").disabled = loading;
+
+      if (loading) {
+        document.getElementById("errorBox").classList.add("hidden");
+        document.getElementById("resultBox").classList.add("hidden");
       }
-
-      $('selected-count').textContent = t().selected(state.selectedIngredients.size + state.customIngredients.length);
     }
 
-    function addIngredientFromText(raw) {
-      const val = raw.trim();
-      if (!val) return;
-      const parts = val.split(',').map(s => s.trim()).filter(Boolean);
-      parts.forEach(p => {
-        const match = QUICK_INGREDIENTS.find(q => q.label.toLowerCase() === p.toLowerCase() || q.id === p.toLowerCase());
-        if (match) state.selectedIngredients.add(match.id);
-        else if (!state.customIngredients.includes(p)) state.customIngredients.push(p);
-      });
-      renderIngredients();
-      showToast(`Added ${parts.join(', ')}`);
-      setBotMood('happy', t().botActive, null, 1300);
+    /**
+     * Display error message inside the UI
+     */
+    function showError(message) {
+      document.getElementById("errorText").textContent = message;
+      document.getElementById("errorBox").classList.remove("hidden");
     }
 
-    function syncDualSendIcon() {
-      const hasText = $('ing-input').value.trim().length > 0;
-      $('send-icon-arrow').classList.toggle('hidden', !hasText);
-      $('send-icon-mic').classList.toggle('hidden', hasText);
-      $('add-ing-btn').setAttribute('aria-label', hasText ? 'Send ingredient' : 'Start voice input');
+    /**
+     * Show a brief toast notification (never uses alert())
+     */
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
     }
-    $('ing-input').addEventListener('input', () => { if (micListening && $('ing-input').value.trim()) stopInlineMic(false); syncDualSendIcon(); });
-    $('add-ing-btn').addEventListener('click', () => {
-      const val = $('ing-input').value.trim();
-      if (micListening) {
-        stopInlineMic(true);
-      } else if (val) {
-        addIngredientFromText(val);
-        $('ing-input').value = '';
-        syncDualSendIcon();
-        haptic('light');
-      } else {
-        openVoiceOrb();
-      }
-    });
-    $('ing-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const val = $('ing-input').value.trim();
-        if (val) {
-          addIngredientFromText(val);
-          $('ing-input').value = '';
-          syncDualSendIcon();
+
+    /**
+     * Safely convert Markdown text to clean HTML
+     */
+    function renderMarkdown(md) {
+      let html = md
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      // Headings
+      html = html.replace(/^### (.*$)/gim, "<h3>$1</h3>");
+      html = html.replace(/^## (.*$)/gim, "<h2>$1</h2>");
+      html = html.replace(/^# (.*$)/gim, "<h1>$1</h1>");
+
+      // Bold & Italic
+      html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/\*(.*?)\*/g, "<em>$1</em>");
+
+      // Lists and Paragraphs
+      const lines = html.split("\n");
+      const out = [];
+      let inUl = false;
+      let inOl = false;
+
+      for (let raw of lines) {
+        const line = raw.trim();
+
+        if (/^[-*]\s+/.test(line)) {
+          if (inOl) { out.push("</ol>"); inOl = false; }
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push(`<li>${line.replace(/^[-*]\s+/, "")}</li>`);
+        } else if (/^\d+\.\s+/.test(line)) {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (!inOl) { out.push("<ol>"); inOl = true; }
+          out.push(`<li>${line.replace(/^\d+\.\s+/, "")}</li>`);
+        } else {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (inOl) { out.push("</ol>"); inOl = false; }
+
+          if (line.startsWith("<h")) {
+            out.push(line);
+          } else if (line.length > 0) {
+            out.push(`<p>${line}</p>`);
+          }
         }
       }
-    });
 
-    // Servings pills
-    function renderServings() {
-      document.querySelectorAll('.srv-btn').forEach(btn => {
-        const active = Number(btn.dataset.srv) === state.servings;
-        btn.style.background = active ? 'var(--surface-solid)' : 'transparent';
-        btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
-        btn.style.boxShadow = active ? '0 4px 12px rgba(0,0,0,0.12)' : 'none';
-      });
+      if (inUl) out.push("</ul>");
+      if (inOl) out.push("</ol>");
+
+      return out.join("");
     }
-    document.querySelectorAll('.srv-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.servings = Number(btn.dataset.srv);
-        renderServings();
-        renderRecipes();
-      });
-    });
 
-    // Demo surprise fill
-    $('surprise-btn').addEventListener('click', () => {
-      state.selectedIngredients = new Set(['eggs', 'tomato', 'onion', 'pepper', 'garlic', 'cheese', 'chicken', 'pasta']);
-      renderIngredients();
-      setBotMood('surprised', t().botActive, 'Loaded a full demo fridge!', 2000);
-      showToast('Demo fridge filled');
-    });
+    /**
+     * Call Gemini API with exponential backoff for resilience
+     */
+    async function fetchGeminiWithBackoff(prompt, retries = 3, delay = 1000) {
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        systemInstruction: {
+          parts: [
+            {
+              text: "Siz professional oshpaz va kulinariya mutaxassisisiz. Faqat tabiiy, chiroyli va tushunarli o'zbek tilida javob bering.",
+            },
+          ],
+        },
+      };
 
-    // Photo scan simulation
-    $('fridge-photo-input').addEventListener('change', (e) => {
-      if (!e.target.files || !e.target.files.length) return;
-      setBotMood('thinking', t().botThinking, t().botThinkLine);
-      setTimeout(() => {
-        ['avocado', 'cucumber', 'carrot', 'garlic'].forEach(id => state.selectedIngredients.add(id));
-        renderIngredients();
-        setBotMood('happy', t().botActive, t().botScannedLine, 3000);
-        showToast('4 ingredients detected from photo');
-        e.target.value = '';
-      }, 1100);
-    });
-
-    // Inline Voice-Reactive Microphone on the black circle button itself
-    let micListening = false;
-    let micStream = null;
-    let micAudioCtx = null;
-    let micAnalyser = null;
-    let micRaf = null;
-    let micRecognition = null;
-    let micSpokenText = '';
-    let micPhase = 0;
-
-    function startInlineMic() {
-      if (micListening) return;
-      micListening = true;
-      micSpokenText = '';
-      const btn = $('add-ing-btn');
-      btn.classList.add('listening');
-      btn.setAttribute('aria-label', 'Stop voice input');
-      haptic('medium');
-
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
-          if (!micListening) { stream.getTracks().forEach(tr => tr.stop()); return; }
-          micStream = stream;
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          micAudioCtx = new AudioCtx();
-          const source = micAudioCtx.createMediaStreamSource(stream);
-          micAnalyser = micAudioCtx.createAnalyser();
-          micAnalyser.fftSize = 64;
-          source.connect(micAnalyser);
-        }).catch(() => {
-          micAnalyser = null;
-        });
-      }
-
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SR) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
         try {
-          micRecognition = new SR();
-          micRecognition.lang = state.lang === 'uz' ? 'uz-UZ' : (state.lang === 'ru' ? 'ru-RU' : 'en-US');
-          micRecognition.interimResults = true;
-          micRecognition.continuous = true;
-          micRecognition.onresult = (event) => {
-            let txt = '';
-            for (let i = 0; i < event.results.length; i++) txt += event.results[i][0].transcript + ' ';
-            micSpokenText = txt.trim();
-            if (micSpokenText) $('ing-input').value = micSpokenText;
-          };
-          micRecognition.start();
-        } catch (_) {}
-      }
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
 
-      const data = new Uint8Array(32);
-      function tick() {
-        if (!micListening) return;
-        micPhase += 0.09;
-        let energy = 0.18 + Math.abs(Math.sin(micPhase)) * 0.22 + Math.abs(Math.sin(micPhase * 2.1)) * 0.12;
-        if (micAnalyser) {
-          micAnalyser.getByteFrequencyData(data);
-          let sum = 0;
-          for (let i = 0; i < data.length; i++) sum += data[i];
-          const avg = sum / (data.length * 255);
-          energy = Math.max(0.08, Math.min(1, avg * 2.8));
-        }
-        btn.style.setProperty('--mic-scale', (1 + energy * 0.16).toFixed(3));
-        btn.style.setProperty('--mic-glow', (0.95 + energy * 0.55).toFixed(3));
-        micRaf = requestAnimationFrame(tick);
-      }
-      cancelAnimationFrame(micRaf);
-      tick();
-    }
+          if (response.status === 429 && attempt < retries) {
+            await new Promise((r) => setTimeout(r, delay * Math.pow(2, attempt)));
+            continue;
+          }
 
-    function stopInlineMic(applyResult = true) {
-      if (!micListening) return;
-      micListening = false;
-      cancelAnimationFrame(micRaf);
-      if (micRecognition) {
-        try { micRecognition.stop(); } catch (_) {}
-        micRecognition = null;
-      }
-      if (micStream) {
-        micStream.getTracks().forEach(tr => tr.stop());
-        micStream = null;
-      }
-      if (micAudioCtx) {
-        try { micAudioCtx.close(); } catch (_) {}
-        micAudioCtx = null;
-      }
-      micAnalyser = null;
-      const btn = $('add-ing-btn');
-      btn.classList.remove('listening');
-      btn.style.removeProperty('--mic-scale');
-      btn.style.removeProperty('--mic-glow');
-      if (applyResult) {
-        const val = ($('ing-input').value || micSpokenText).trim();
-        if (val) {
-          addIngredientFromText(val);
-          $('ing-input').value = '';
-          haptic('success');
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data?.error?.message || "API so'rovida xatolik yuz berdi.");
+          }
+
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) {
+            throw new Error("AI dan bo'sh javob qaytdi. Iltimos, qayta urinib ko'ring.");
+          }
+
+          return text;
+        } catch (err) {
+          if (attempt === retries) throw err;
+          await new Promise((r) => setTimeout(r, delay * Math.pow(2, attempt)));
         }
       }
-      syncDualSendIcon();
     }
 
-    function openVoiceOrb() {
-      if (micListening) stopInlineMic(true);
-      else startInlineMic();
-    }
+    /**
+     * Generate recipe by dish name (bypasses fridge inventory)
+     */
+    async function searchByDish() {
+      if (isLoading) return;
+      const dishName = document.getElementById("dishInput").value.trim();
 
-    // Primary AI Search Button
-    $('cook-ai-btn').addEventListener('click', () => {
-      setBotMood('thinking', t().botThinking, t().botThinkLine);
-      setTimeout(() => {
-        const count = getMatchedRecipes().length;
-        setBotMood('happy', t().botActive, t().botFoundLine(count), 2600);
-        switchTab('recipes');
-      }, 780);
-    });
-
-    // ---------- RECIPES ----------
-    document.querySelectorAll('#mode-switch button').forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        state.modeFilter = btn.dataset.mode;
-        document.querySelectorAll('#mode-switch button').forEach(b => b.classList.toggle('active', b === btn));
-        $('mode-thumb').style.transform = `translateX(${idx * 100}%)`;
-        renderRecipes();
-      });
-    });
-
-    function getMatchedRecipes() {
-      return RECIPES
-        .filter(r => state.cuisineFilter === 'all' || r.cuisine === state.cuisineFilter)
-        .filter(r => state.modeFilter === 'all' || r.tags.includes(state.modeFilter))
-        .map(r => {
-          const have = r.ingredients.filter(i => state.selectedIngredients.has(i));
-          const missing = r.ingredients.filter(i => !state.selectedIngredients.has(i));
-          const score = Math.round((have.length / r.ingredients.length) * 100);
-          return { ...r, have, missing, score };
-        })
-        .sort((a, b) => b.score - a.score || a.time - b.time);
-    }
-
-    function ingLabel(id) {
-      const found = QUICK_INGREDIENTS.find(q => q.id === id);
-      return found ? `${found.emoji} ${found.label}` : id;
-    }
-
-    function renderRecipes() {
-      const list = $('recipes-list');
-      const items = getMatchedRecipes();
-      if (!items.length) {
-        list.innerHTML = `<div class="glass rounded-[26px] p-6 text-center text-[13.5px] font-medium" style="color: var(--text-muted);">No matching dishes for this filter. Try switching cuisine or mode.</div>`;
+      if (!dishName) {
+        showError("Iltimos, taom nomini kiriting (masalan: Ratatuy).");
         return;
       }
-      const L = t();
-      list.innerHTML = items.map(r => {
-        const isSaved = state.savedIds.includes(r.id);
-        return `
-        <article class="glass rounded-[26px] p-4 flex items-start gap-3.5 cursor-pointer transition-transform active:scale-[0.985]" data-open-recipe="${r.id}">
-          <div class="w-14 h-14 rounded-2xl shrink-0 grid place-items-center text-[28px]" style="background: var(--surface-inset);">${r.emoji}</div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="font-bold text-[15px] leading-snug truncate">${r.title}</h3>
-              <button type="button" class="save-heart w-8 h-8 rounded-full shrink-0 border-0 grid place-items-center cursor-pointer" data-heart="${r.id}" style="background: var(--surface-inset); color: ${isSaved ? '#f43f5e' : 'var(--text-muted)'};">
-                ${isSaved ? '♥' : '♡'}
-              </button>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11.5px] font-semibold">
-              <span class="px-2 py-0.5 rounded-full" style="background: var(--accent-glow); color: var(--accent-dark);">${r.score}% ${L.match}</span>
-              <span class="px-2 py-0.5 rounded-full" style="background: var(--surface-inset); color: var(--text-muted);">⏱ ${r.time} ${L.min}</span>
-              <span class="px-2 py-0.5 rounded-full" style="background: var(--surface-inset); color: var(--text-muted);">🔥 ${r.kcal} ${L.kcal}</span>
-            </div>
-            <p class="text-[12px] mt-2 truncate" style="color: var(--text-muted);">
-              ${r.missing.length ? `${L.missing}: ${r.missing.map(m => m).join(', ')}` : `✓ ${L.allSet}`}
-            </p>
-          </div>
-        </article>`;
-      }).join('');
 
-      list.querySelectorAll('[data-open-recipe]').forEach(card => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('[data-heart]')) return;
-          openRecipeModal(card.dataset.openRecipe);
-        });
-      });
-      list.querySelectorAll('[data-heart]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleSaveRecipe(btn.dataset.heart);
-        });
-      });
-    }
+      const prompt = `Foydalanuvchi "${dishName}" taomini so'radi. Muzlatkichdagi masalliqlarga qaramasdan, ushbu taomning haqiqiy, to'liq retseptini quyidagi 4 ta aniq bo'limda yozib bering:
 
-    function toggleSaveRecipe(id) {
-      const idx = state.savedIds.indexOf(id);
-      if (idx >= 0) state.savedIds.splice(idx, 1);
-      else state.savedIds.push(id);
-      persist();
-      renderRecipes();
-      renderPlan();
-      showToast(idx >= 0 ? 'Removed from saved' : 'Saved recipe ♥');
-    }
+## 1. Taom nomi va kelib chiqishi
+Qaysi xalq yoki davlatning taomi ekanligi va qisqacha tarixi.
 
-    function openRecipeModal(id) {
-      const base = RECIPES.find(r => r.id === id);
-      if (!base) return;
-      const missing = base.ingredients.filter(i => !state.selectedIngredients.has(i));
-      const isSaved = state.savedIds.includes(id);
-      const L = t();
-      const mult = state.servings / 2;
+## 2. Kerakli masalliqlar (aniq o'lchovlari bilan)
+- Asosiy mahsulotlar (gramm, dona, stakan yoki litrda).
+- Ziravorlar (choy qoshiq yoki osh qoshiqda).
 
-      $('recipe-modal-card').innerHTML = `
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-14 h-14 rounded-2xl grid place-items-center text-[30px] shrink-0" style="background: var(--surface-inset);">${base.emoji}</div>
-            <div class="min-w-0">
-              <h2 class="font-extrabold text-[18px] leading-tight">${base.title}</h2>
-              <div class="text-[12px] font-semibold mt-0.5" style="color: var(--text-muted);">⏱ ${base.time} ${L.min} · 🔥 ${base.kcal} ${L.kcal} · ${state.servings} ${L.servings.toLowerCase()}</div>
-            </div>
-          </div>
-          <button type="button" id="modal-close-x" class="w-9 h-9 rounded-full border-0 grid place-items-center cursor-pointer shrink-0" style="background: var(--surface-inset); color: var(--text);">✕</button>
-        </div>
+## 3. Tayyorlanish vaqti va bosqichlari
+Har bir bosqichda qancha vaqt qovurish, qaynatish yoki dimlash kerakligini aniq daqiqalarda yozing. Qadamma-qadam sodda tushuntiring.
 
-        <div class="space-y-4">
-          <div>
-            <h4 class="text-[12.5px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-muted);">${L.ingredients}</h4>
-            <div class="flex flex-wrap gap-1.5">
-              ${base.ingredients.map(i => {
-                const have = state.selectedIngredients.has(i);
-                return `<span class="px-2.5 py-1 rounded-full text-[12.5px] font-semibold" style="background:${have ? 'var(--accent-glow)' : 'var(--surface-inset)'}; color:${have ? 'var(--accent-dark)' : 'var(--text)'};">
-                  ${have ? '✓' : '+'} ${ingLabel(i)} <span class="opacity-70">(${base.amounts[i] || ''}${mult !== 1 ? ` ×${mult}` : ''})</span>
-                </span>`;
-              }).join('')}
-            </div>
-          </div>
+## 4. Oshpaz siri (foydali maslahat)
+Taom yanada mazaliroq chiqishi uchun bitta amaliy sir.`;
 
-          <div>
-            <h4 class="text-[12.5px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-muted);">${L.steps}</h4>
-            <ol class="space-y-2 text-[13.5px] leading-snug pl-0 list-none">
-              ${base.steps.map((s, idx) => `
-                <li class="flex gap-2.5 items-start p-2.5 rounded-2xl" style="background: var(--surface-inset);">
-                  <span class="w-6 h-6 rounded-full shrink-0 grid place-items-center text-[11.5px] font-extrabold" style="background: var(--cta-bg); color: var(--cta-text);">${idx + 1}</span>
-                  <span>${s}</span>
-                </li>
-              `).join('')}
-            </ol>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            ${missing.length ? `<button type="button" id="modal-add-missing" class="glass-soft py-3 px-3 rounded-full text-[12.5px] font-bold cursor-pointer">${L.addMissing}</button>`
-                             : `<button type="button" id="modal-save-btn" class="glass-soft py-3 px-3 rounded-full text-[12.5px] font-bold cursor-pointer">${isSaved ? `♥ ${L.saved}` : `♡ ${L.save}`}</button>`}
-            <button type="button" id="modal-start-timer" class="py-3 px-3 rounded-full border-0 text-[12.5px] font-bold cursor-pointer" style="background: var(--blue); color:#fff;">⏱ ${L.startTimer} (${base.time}m)</button>
-          </div>
-        </div>
-      `;
-      $('recipe-modal').classList.add('open');
-
-      $('modal-close-x').addEventListener('click', () => $('recipe-modal').classList.remove('open'));
-      const addMissBtn = $('modal-add-missing');
-      if (addMissBtn) {
-        addMissBtn.addEventListener('click', () => {
-          missing.forEach(m => {
-            const label = QUICK_INGREDIENTS.find(q => q.id === m)?.label || m;
-            if (!state.shoppingList.some(s => s.name.toLowerCase() === label.toLowerCase())) {
-              state.shoppingList.push({ id: Date.now() + Math.random(), name: label, done: false });
-            }
-          });
-          persist();
-          renderPlan();
-          showToast(`Added ${missing.length} missing items to list`);
-        });
-      }
-      const saveBtn = $('modal-save-btn');
-      if (saveBtn) {
-        saveBtn.addEventListener('click', () => {
-          toggleSaveRecipe(id);
-          openRecipeModal(id);
-        });
-      }
-      $('modal-start-timer').addEventListener('click', () => {
-        setTimerMinutes(base.time);
-        $('recipe-modal').classList.remove('open');
-        switchTab('timer');
-        startTimer();
-      });
-    }
-
-    $('recipe-modal').addEventListener('click', (e) => {
-      if (e.target === $('recipe-modal')) $('recipe-modal').classList.remove('open');
-    });
-
-    // ---------- RADIAL TIMER DIAL (FeralUI) ----------
-    const R = 88;
-    const CIRC = 2 * Math.PI * R;
-    const dialArc = $('dial-arc');
-    const dialKnob = $('dial-knob');
-    const dialTicks = $('dial-ticks');
-
-    // Draw tick marks once
-    let ticksHtml = '';
-    for (let i = 0; i < 60; i++) {
-      const ang = (i / 60) * 2 * Math.PI - Math.PI / 2;
-      const major = i % 5 === 0;
-      const r1 = major ? 72 : 76;
-      const r2 = 81;
-      ticksHtml += `<line x1="${124 + Math.cos(ang)*r1}" y1="${124 + Math.sin(ang)*r1}" x2="${124 + Math.cos(ang)*r2}" y2="${124 + Math.sin(ang)*r2}" stroke="var(--text-soft)" stroke-width="${major ? 2.2 : 1.1}" opacity="${major ? 0.85 : 0.4}" stroke-linecap="round"/>`;
-    }
-    dialTicks.innerHTML = ticksHtml;
-    dialArc.style.strokeDasharray = CIRC;
-
-    function formatMMSS(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function renderTimerUI() {
-      const frac = Math.max(0, Math.min(1, state.timerLeftSec / (60 * 60)));
-      dialArc.style.strokeDashoffset = CIRC * (1 - frac);
-      const ang = frac * 2 * Math.PI - Math.PI / 2;
-      dialKnob.setAttribute('cx', 124 + Math.cos(ang) * R);
-      dialKnob.setAttribute('cy', 124 + Math.sin(ang) * R);
-      const str = formatMMSS(state.timerLeftSec);
-      $('dial-time').textContent = str;
-      $('timer-pill-display').textContent = str;
-      $('timer-start-btn').textContent = state.timerRunning ? t().pause : t().start;
-      $('timer-state-text').textContent = state.timerRunning ? t().running : (state.timerLeftSec === 0 ? t().finished : t().ready);
-      $('timer-dot').style.background = state.timerRunning ? '#3b82f6' : 'var(--accent)';
-    }
-
-    function setTimerMinutes(m) {
-      pauseTimer();
-      const clamped = Math.max(1, Math.min(60, Math.round(m)));
-      state.timerTotalSec = clamped * 60;
-      state.timerLeftSec = clamped * 60;
-      renderTimerUI();
-    }
-
-    function playChime() {
+      setLoading(true);
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.14);
-          osc.stop(ctx.currentTime + i * 0.14 + 0.36);
-        });
-      } catch (_) {}
-    }
+        const recipeText = await fetchGeminiWithBackoff(prompt);
+        lastRecipeText = recipeText;
 
-    function startTimer() {
-      if (state.timerRunning) return;
-      if (state.timerLeftSec <= 0) state.timerLeftSec = state.timerTotalSec || 60;
-      state.timerRunning = true;
-      setBotMood('focused', t().botFocused, t().botTimerLine);
-      clearInterval(state.timerInterval);
-      state.timerInterval = setInterval(() => {
-        state.timerLeftSec = Math.max(0, state.timerLeftSec - 1);
-        renderTimerUI();
-        if (state.timerLeftSec === 0) {
-          pauseTimer();
-          playChime();
-          setBotMood('proud', t().botProud, t().botDoneLine, 4500);
-          showToast('⏰ ' + t().botDoneLine);
-        }
-      }, 1000);
-      renderTimerUI();
-    }
-
-    function pauseTimer() {
-      state.timerRunning = false;
-      clearInterval(state.timerInterval);
-      renderTimerUI();
-    }
-
-    $('timer-start-btn').addEventListener('click', () => {
-      if (state.timerRunning) pauseTimer();
-      else startTimer();
-    });
-    $('timer-reset-btn').addEventListener('click', () => {
-      pauseTimer();
-      state.timerLeftSec = state.timerTotalSec;
-      renderTimerUI();
-    });
-    document.querySelectorAll('.preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        setTimerMinutes(Number(btn.dataset.min));
-        showToast(`Timer set to ${btn.dataset.min} min`);
-      });
-    });
-
-    // Pointer drag on radial dial
-    let dragging = false;
-    function updateDialFromEvent(e) {
-      const rect = $('dial-svg').getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      let ang = Math.atan2(e.clientY - cy, e.clientX - cx) + Math.PI / 2;
-      if (ang < 0) ang += Math.PI * 2;
-      const mins = Math.max(1, Math.min(60, Math.round((ang / (Math.PI * 2)) * 60)));
-      pauseTimer();
-      state.timerTotalSec = mins * 60;
-      state.timerLeftSec = mins * 60;
-      renderTimerUI();
-    }
-    const dialBox = $('dial-container');
-    dialBox.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      dialBox.setPointerCapture(e.pointerId);
-      updateDialFromEvent(e);
-    });
-    dialBox.addEventListener('pointermove', (e) => {
-      if (dragging) updateDialFromEvent(e);
-    });
-    dialBox.addEventListener('pointerup', () => { dragging = false; });
-
-    // ---------- PLAN, SAVED & SHOPPING ----------
-    const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    $('freq-toggle').addEventListener('click', () => {
-      state.freqOpen = !state.freqOpen;
-      $('freq-drawer').classList.toggle('hidden', !state.freqOpen);
-      renderMonthlyCalendar();
-    });
-    $('freq-confirm').addEventListener('click', () => {
-      state.freqOpen = false;
-      $('freq-drawer').classList.add('hidden');
-      renderMonthlyCalendar();
-      persist();
-    });
-    document.querySelectorAll('.freq-opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.frequency = btn.dataset.freq;
-        renderPlan();
-        persist();
-      });
-    });
-
-    $('cal-prev-btn').addEventListener('click', () => {
-      state.calMonth--;
-      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
-      renderMonthlyCalendar();
-      haptic('light');
-    });
-    $('cal-next-btn').addEventListener('click', () => {
-      state.calMonth++;
-      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
-      renderMonthlyCalendar();
-      haptic('light');
-    });
-
-    function renderMonthlyCalendar() {
-      const card = $('monthly-cal-card');
-      const show = state.frequency === 'Monthly' && state.freqOpen;
-      card.classList.toggle('hidden', !show);
-      if (!show) return;
-
-      const L = t();
-      $('cal-month-title').textContent = `${L.months[state.calMonth]} ${state.calYear}`;
-      $('cal-dows').innerHTML = L.dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
-
-      const firstDay = new Date(state.calYear, state.calMonth, 1);
-      // Monday-first offset: Sun(0)->6, Mon(1)->0 ... Sat(6)->5
-      const startOffset = (firstDay.getDay() + 6) % 7;
-      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
-
-      let cells = '';
-      for (let i = 0; i < startOffset; i++) {
-        cells += `<div></div>`;
-      }
-      for (let d = 1; d <= daysInMonth; d++) {
-        const key = dateKeyOf(state.calYear, state.calMonth, d);
-        const isToday = key === _todayKey;
-        const isSel = key === state.selectedDateKey;
-        const hasMeal = Boolean(state.monthlyPlan[key]);
-        cells += `<button type="button" class="cal-day ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-cal-key="${key}">
-          <span>${d}</span>
-          ${hasMeal ? '<span class="cal-dot"></span>' : ''}
-        </button>`;
-      }
-      $('cal-days').innerHTML = cells;
-      $('cal-days').querySelectorAll('[data-cal-key]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.selectedDateKey = btn.dataset.calKey;
-          renderMonthlyCalendar();
-          updateFreqSummary();
-          haptic('light');
-        });
-      });
-
-      // Selected Day Meal panel
-      const [sy, sm, sd] = state.selectedDateKey.split('-').map(Number);
-      const selDateLabel = `${sd} ${L.monthsShort[(sm || 1) - 1]} ${sy}`;
-      const assigned = state.monthlyPlan[state.selectedDateKey];
-      const recipeObj = assigned ? RECIPES.find(r => r.id === assigned) : null;
-
-      let assignedHtml = '';
-      if (recipeObj) {
-        assignedHtml = `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl" style="background: var(--accent-glow);">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-[22px]">${recipeObj.emoji}</span>
-              <div class="min-w-0">
-                <div class="font-bold text-[13.5px] truncate">${recipeObj.title}</div>
-                <div class="text-[11px] font-semibold opacity-75">⏱ ${recipeObj.time} ${L.min} · 🔥 ${recipeObj.kcal} ${L.kcal}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" id="cal-open-recipe" class="px-3 py-1.5 rounded-full border-0 text-[11.5px] font-bold cursor-pointer" style="background: var(--cta-bg); color: var(--cta-text);">${L.openRecipe}</button>
-              <button type="button" id="cal-rm-meal" class="w-7 h-7 rounded-full border-0 text-[13px] cursor-pointer" style="background: var(--surface-solid); color: var(--text);" title="${L.removeMeal}">×</button>
-            </div>
-          </div>`;
-      } else if (assigned) {
-        assignedHtml = `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl" style="background: var(--accent-glow);">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-[20px]">🍽️</span>
-              <span class="font-bold text-[13.5px] truncate">${assigned}</span>
-            </div>
-            <button type="button" id="cal-rm-meal" class="w-7 h-7 rounded-full border-0 text-[13px] cursor-pointer" style="background: var(--surface-solid); color: var(--text);" title="${L.removeMeal}">×</button>
-          </div>`;
-      } else {
-        assignedHtml = `<p class="text-[12.5px] font-medium" style="color: var(--text-muted);">${L.noMealPlanned}</p>`;
-      }
-
-      $('day-meal-panel').innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-[12px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">${L.mealForDay}</span>
-          <span class="text-[12px] font-bold px-2.5 py-0.5 rounded-full" style="background: var(--surface-inset);">${selDateLabel}</span>
-        </div>
-        ${assignedHtml}
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          ${RECIPES.map(r => {
-            const act = assigned === r.id;
-            return `<button type="button" class="ing-chip shrink-0 text-[12px] py-1.5 px-2.5 ${act ? 'selected' : ''}" data-assign-recipe="${r.id}">
-              <span>${r.emoji}</span><span>${r.title.split(' ').slice(0, 2).join(' ')}</span>
-            </button>`;
-          }).join('')}
-        </div>
-        <div class="flex items-center gap-2">
-          <input id="cal-custom-meal" type="text" placeholder="${L.customMealPlaceholder}" class="flex-1 min-w-0 rounded-full px-3.5 py-2 text-[12.5px] outline-none border" style="background: var(--surface-inset); border-color: var(--border); color: var(--text);" />
-          <button id="cal-custom-btn" type="button" class="px-3.5 py-2 rounded-full border-0 text-[12px] font-bold cursor-pointer" style="background: var(--cta-bg); color: var(--cta-text);">${L.add}</button>
-        </div>
-      `;
-
-      const openBtn = $('cal-open-recipe');
-      if (openBtn && recipeObj) openBtn.addEventListener('click', () => openRecipeModal(recipeObj.id));
-      const rmBtn = $('cal-rm-meal');
-      if (rmBtn) rmBtn.addEventListener('click', () => {
-        delete state.monthlyPlan[state.selectedDateKey];
-        persist();
-        renderMonthlyCalendar();
-        haptic('light');
-      });
-      $('day-meal-panel').querySelectorAll('[data-assign-recipe]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.monthlyPlan[state.selectedDateKey] = btn.dataset.assignRecipe;
-          persist();
-          renderMonthlyCalendar();
-          haptic('success');
-          showToast('Saved for ' + selDateLabel);
-        });
-      });
-      $('cal-custom-btn').addEventListener('click', () => {
-        const val = $('cal-custom-meal').value.trim();
-        if (!val) return;
-        state.monthlyPlan[state.selectedDateKey] = val;
-        persist();
-        renderMonthlyCalendar();
-        haptic('success');
-        showToast('Saved for ' + selDateLabel);
-      });
-      $('cal-custom-meal').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') $('cal-custom-btn').click();
-      });
-    }
-
-    function updateFreqSummary() {
-      const L = t();
-      if (state.frequency === 'Weekly') {
-        $('freq-summary').textContent = `Weekly, ${state.selectedDay}`;
-      } else if (state.frequency === 'Monthly') {
-        const [, sm, sd] = state.selectedDateKey.split('-').map(Number);
-        $('freq-summary').textContent = `Monthly, ${L.monthsShort[(sm || 1) - 1]} ${sd}`;
-      } else {
-        $('freq-summary').textContent = state.frequency;
+        document.getElementById("resultTitle").textContent = `${dishName} — retsepti`;
+        document.getElementById("resultContent").innerHTML = renderMarkdown(recipeText);
+        document.getElementById("resultBox").classList.remove("hidden");
+      } catch (err) {
+        showError(err.message || "Retseptni olib bo'lmadi.");
+      } finally {
+        setLoading(false);
       }
     }
 
-    function renderPlan() {
-      updateFreqSummary();
-      document.querySelectorAll('.freq-opt').forEach(btn => {
-        const active = btn.dataset.freq === state.frequency;
-        btn.style.background = active ? 'var(--surface-solid)' : 'transparent';
-        btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
-        btn.style.boxShadow = active ? '0 4px 12px rgba(0,0,0,0.1)' : 'none';
-      });
-      const daysRow = $('days-row');
-      daysRow.classList.toggle('hidden', state.frequency !== 'Weekly');
-      daysRow.innerHTML = DAYS.map(d => {
-        const active = d === state.selectedDay;
-        return `<button type="button" data-day="${d}" class="px-2.5 py-1.5 rounded-full border-0 text-[12px] font-bold cursor-pointer shrink-0" style="background:${active ? 'var(--cta-bg)' : 'var(--surface-inset)'}; color:${active ? 'var(--cta-text)' : 'var(--text-muted)'};">${d}</button>`;
-      }).join('');
-      daysRow.querySelectorAll('[data-day]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.selectedDay = btn.dataset.day;
-          renderPlan();
-          persist();
-        });
-      });
+    /**
+     * Add an ingredient tag to the fridge inventory
+     */
+    function addIngredient() {
+      const input = document.getElementById("fridgeInput");
+      const val = input.value.trim().toLowerCase();
 
-      renderMonthlyCalendar();
-
-      // Saved recipes
-      const savedWrap = $('saved-list');
-      $('saved-count').textContent = state.savedIds.length;
-      if (!state.savedIds.length) {
-        savedWrap.innerHTML = `<p class="text-[12.5px] font-medium" style="color: var(--text-muted);">${t().noSaved}</p>`;
-      } else {
-        savedWrap.innerHTML = state.savedIds.map(id => {
-          const r = RECIPES.find(x => x.id === id);
-          if (!r) return '';
-          return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl cursor-pointer" style="background: var(--surface-inset);" data-open-saved="${r.id}">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-[20px]">${r.emoji}</span>
-              <span class="font-semibold text-[13.5px] truncate">${r.title}</span>
-            </div>
-            <span class="text-[11.5px] font-semibold shrink-0" style="color: var(--text-muted);">${r.time}m</span>
-          </div>`;
-        }).join('');
-        savedWrap.querySelectorAll('[data-open-saved]').forEach(el => {
-          el.addEventListener('click', () => openRecipeModal(el.dataset.openSaved));
-        });
-      }
-
-      // Shopping list
-      const shopWrap = $('shop-list');
-      if (!state.shoppingList.length) {
-        shopWrap.innerHTML = `<p class="text-[12.5px] font-medium" style="color: var(--text-muted);">${t().noShop}</p>`;
-      } else {
-        shopWrap.innerHTML = state.shoppingList.map(item => `
-          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl" style="background: var(--surface-inset);">
-            <button type="button" class="flex items-center gap-2.5 flex-1 min-w-0 border-0 bg-transparent text-left cursor-pointer" data-toggle-shop="${item.id}" style="color: var(--text);">
-              <span class="w-5 h-5 rounded-full grid place-items-center text-[11px] shrink-0" style="border: 1.5px solid ${item.done ? 'transparent' : 'var(--text-soft)'}; background: ${item.done ? 'var(--accent)' : 'transparent'}; color:#052619;">${item.done ? '✓' : ''}</span>
-              <span class="text-[13.5px] font-medium truncate ${item.done ? 'line-through opacity-55' : ''}">${item.name}</span>
-            </button>
-            <button type="button" class="w-6 h-6 rounded-full border-0 bg-transparent text-[13px] cursor-pointer" style="color: var(--text-soft);" data-del-shop="${item.id}">×</button>
-          </div>
-        `).join('');
-        shopWrap.querySelectorAll('[data-toggle-shop]').forEach(b => {
-          b.addEventListener('click', () => {
-            const it = state.shoppingList.find(x => String(x.id) === b.dataset.toggleShop);
-            if (it) it.done = !it.done;
-            persist(); renderPlan();
-          });
-        });
-        shopWrap.querySelectorAll('[data-del-shop]').forEach(b => {
-          b.addEventListener('click', () => {
-            state.shoppingList = state.shoppingList.filter(x => String(x.id) !== b.dataset.delShop);
-            persist(); renderPlan();
-          });
-        });
-      }
-    }
-
-    $('add-shop-btn').addEventListener('click', () => {
-      const val = $('shop-input').value.trim();
       if (!val) return;
-      state.shoppingList.push({ id: Date.now(), name: val, done: false });
-      $('shop-input').value = '';
-      persist(); renderPlan();
-    });
-    $('shop-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') $('add-shop-btn').click();
-    });
-    $('clear-shop-btn').addEventListener('click', () => {
-      state.shoppingList = [];
-      persist(); renderPlan();
-    });
-
-    // ---------- TELEGRAM MINI APP INTEGRATION ----------
-    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-    const isTelegram = Boolean(tg && tg.initData !== undefined && tg.platform && tg.platform !== 'unknown');
-
-    function haptic(type = 'light') {
-      try {
-        if (!tg || !tg.HapticFeedback) return;
-        if (type === 'success' || type === 'warning' || type === 'error') {
-          tg.HapticFeedback.notificationOccurred(type);
-        } else {
-          tg.HapticFeedback.impactOccurred(type);
-        }
-      } catch (_) {}
-    }
-
-    function syncTelegramColors() {
-      try {
-        if (!tg) return;
-        const bg = state.theme === 'dark' ? '#0c0f15' : '#f2f4f8';
-        if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor(bg);
-        if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor(bg);
-      } catch (_) {}
-    }
-
-    function syncTelegramBackButton() {
-      try {
-        if (!tg || !tg.BackButton) return;
-        const modalOpen = $('recipe-modal').classList.contains('open');
-        if (modalOpen || state.activeTab !== 'pantry') tg.BackButton.show();
-        else tg.BackButton.hide();
-      } catch (_) {}
-    }
-
-    if (tg) {
-      try {
-        tg.ready();
-        tg.expand();
-        // Auto-match Telegram theme if user has not saved a preference yet
-        if (!localStorage.getItem('oshxona_ai_state_v1') && (tg.colorScheme === 'dark' || tg.colorScheme === 'light')) {
-          state.theme = tg.colorScheme;
-        }
-        tg.onEvent('themeChanged', () => {
-          if (tg.colorScheme === 'dark' || tg.colorScheme === 'light') {
-            state.theme = tg.colorScheme;
-            applyTheme();
-            syncTelegramColors();
-          }
-        });
-        if (tg.BackButton) {
-          tg.BackButton.onClick(() => {
-            if ($('recipe-modal').classList.contains('open')) {
-              $('recipe-modal').classList.remove('open');
-            } else if (state.activeTab !== 'pantry') {
-              switchTab('pantry');
-            }
-            syncTelegramBackButton();
-          });
-        }
-      } catch (_) {}
-    }
-
-    // Hook theme, tab, modal & bot actions with Telegram haptics/colors
-    const _origApplyTheme = applyTheme;
-    applyTheme = function() {
-      _origApplyTheme();
-      syncTelegramColors();
-      haptic('light');
-    };
-
-    const _origSwitchTab = switchTab;
-    switchTab = function(tab) {
-      _origSwitchTab(tab);
-      syncTelegramBackButton();
-      haptic('light');
-    };
-
-    const _origOpenModal = openRecipeModal;
-    openRecipeModal = function(id) {
-      _origOpenModal(id);
-      syncTelegramBackButton();
-      haptic('light');
-    };
-
-    $('recipe-modal').addEventListener('click', () => setTimeout(syncTelegramBackButton, 20));
-    $('cook-ai-btn').addEventListener('click', () => haptic('medium'));
-
-    // Greet Telegram user by first name if inside Telegram
-    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
-    if (tgUser && tgUser.first_name) {
-      const firstName = tgUser.first_name;
-      I18N.en.botIdle = `Hi ${firstName}! What’s inside your fridge today?`;
-      I18N.uz.botIdle = `Salom, ${firstName}! Bugun muzlatkichingizda nimalar bor?`;
-      I18N.ru.botIdle = `Привет, ${firstName}! Что сегодня в холодильнике?`;
-    }
-
-    // ---------- SETTINGS DASHBOARD: PALETTES, BUTTON COLORS & SOUND FX ----------
-    let sfxCtx = null;
-    function playUiSound(packOverride) {
-      if (!state.soundEnabled && !packOverride) return;
-      const pack = packOverride || state.soundPack || 'pop';
-      const vol = Math.max(0.01, Math.min(1, (state.soundVolume ?? 65) / 100)) * 0.14;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!sfxCtx) sfxCtx = new AudioCtx();
-        if (sfxCtx.state === 'suspended') sfxCtx.resume();
-        const now = sfxCtx.currentTime;
-        const osc = sfxCtx.createOscillator();
-        const gain = sfxCtx.createGain();
-        osc.connect(gain);
-        gain.connect(sfxCtx.destination);
-
-        if (pack === 'pop') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(280, now);
-          osc.frequency.exponentialRampToValueAtTime(560, now + 0.065);
-          gain.gain.setValueAtTime(vol, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-          osc.start(now); osc.stop(now + 0.085);
-        } else if (pack === 'crystal') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(1046, now);
-          osc.frequency.exponentialRampToValueAtTime(1318, now + 0.12);
-          gain.gain.setValueAtTime(vol * 0.8, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc.start(now); osc.stop(now + 0.23);
-        } else if (pack === 'wood') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(190, now + 0.045);
-          gain.gain.setValueAtTime(vol * 1.15, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-          osc.start(now); osc.stop(now + 0.06);
-        } else {
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.setValueAtTime(780, now + 0.035);
-          gain.gain.setValueAtTime(vol * 0.35, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-          osc.start(now); osc.stop(now + 0.095);
-        }
-      } catch (_) {}
-    }
-
-    function applyAppearanceSettings() {
-      if (state.palette && state.palette !== 'default') {
-        document.documentElement.setAttribute('data-palette', state.palette);
-      } else {
-        document.documentElement.removeAttribute('data-palette');
+      if (!fridgeItems.includes(val)) {
+        fridgeItems.push(val);
+        renderTags();
       }
-      if (state.buttonColor) {
-        const darkTextColors = ['#10d484', '#8EB69B', '#DAF1DE', '#fb923c', '#38bdf8'];
-        const ctaText = darkTextColors.includes(state.buttonColor.toLowerCase()) ? '#051F20' : '#ffffff';
-        document.documentElement.style.setProperty('--cta-bg', state.buttonColor);
-        document.documentElement.style.setProperty('--cta-text', ctaText);
-        document.documentElement.style.setProperty('--accent', state.buttonColor);
-      } else {
-        document.documentElement.style.removeProperty('--cta-bg');
-        document.documentElement.style.removeProperty('--cta-text');
-        document.documentElement.style.removeProperty('--accent');
-      }
-      document.querySelectorAll('#palette-grid .palette-stack').forEach(el => {
-        el.classList.toggle('active', el.dataset.palette === state.palette);
-      });
-      document.querySelectorAll('#btn-swatch-row .swatch-dot').forEach(el => {
-        el.classList.toggle('active', el.dataset.btncolor.toLowerCase() === (state.buttonColor || '').toLowerCase());
-      });
-      document.querySelectorAll('#sound-grid .sound-chip').forEach(el => {
-        el.classList.toggle('active', el.dataset.sound === state.soundPack);
-      });
-      const toggleBtn = $('sound-enabled-toggle');
-      toggleBtn.textContent = state.soundEnabled ? 'ON' : 'OFF';
-      toggleBtn.style.background = state.soundEnabled ? 'var(--accent)' : 'var(--surface-inset)';
-      toggleBtn.style.color = state.soundEnabled ? '#051F20' : 'var(--text-muted)';
-      $('sound-vol-slider').value = state.soundVolume;
-      $('sound-vol-val').textContent = `${state.soundVolume}%`;
+      input.value = "";
+      input.focus();
     }
 
-    $('settings-open-btn').addEventListener('click', () => {
-      applyAppearanceSettings();
-      $('settings-modal').classList.add('open');
-      playUiSound();
-      haptic('light');
-    });
-    $('settings-close-btn').addEventListener('click', () => {
-      $('settings-modal').classList.remove('open');
-      playUiSound();
-    });
-    $('settings-modal').addEventListener('click', (e) => {
-      if (e.target === $('settings-modal')) $('settings-modal').classList.remove('open');
-    });
+    /**
+     * Remove an ingredient tag from the fridge inventory
+     */
+    function removeIngredient(index) {
+      fridgeItems.splice(index, 1);
+      renderTags();
+    }
 
-    document.querySelectorAll('#palette-grid .palette-stack').forEach(el => {
-      el.addEventListener('click', () => {
-        state.palette = el.dataset.palette;
-        state.buttonColor = '';
-        applyAppearanceSettings();
-        persist();
-        playUiSound();
-        haptic('light');
-      });
-    });
-
-    document.querySelectorAll('#btn-swatch-row .swatch-dot').forEach(el => {
-      el.addEventListener('click', () => {
-        state.buttonColor = el.dataset.btncolor;
-        applyAppearanceSettings();
-        persist();
-        playUiSound();
-        haptic('light');
-      });
-    });
-
-    $('sound-enabled-toggle').addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      applyAppearanceSettings();
-      persist();
-      if (state.soundEnabled) playUiSound();
-      haptic('light');
-    });
-
-    document.querySelectorAll('#sound-grid .sound-chip').forEach(el => {
-      el.addEventListener('click', () => {
-        state.soundPack = el.dataset.sound;
-        state.soundEnabled = true;
-        applyAppearanceSettings();
-        persist();
-        playUiSound(el.dataset.sound);
-        haptic('light');
-      });
-    });
-
-    $('sound-vol-slider').addEventListener('input', (e) => {
-      state.soundVolume = Number(e.target.value);
-      $('sound-vol-val').textContent = `${state.soundVolume}%`;
-      persist();
-    });
-    $('sound-vol-slider').addEventListener('change', () => playUiSound());
-
-    // Gentle UI click sound across main interactive buttons
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('.dock-btn, .ing-chip, .srv-btn, .morph-cta, .theme-toggle')) {
-        playUiSound();
+    /**
+     * Render all fridge ingredient tags
+     */
+    function renderTags() {
+      const wrap = document.getElementById("ingredientTags");
+      if (fridgeItems.length === 0) {
+        wrap.innerHTML =
+          '<span class="text-xs text-slate-500 italic py-1">Hozircha masalliq qo‘shilmagan...</span>';
+        return;
       }
-    });
 
-    // ---------- INIT ----------
-    applyTheme();
-    renderIngredients();
-    renderServings();
-    renderTimerUI();
-    applyLanguage();
-    syncTelegramBackButton();
-  async function generateRecipe(dishName) {
-  const prompt = `
-Siz professional oshpaz va kulinariya mutaxassisisiz.
-Foydalanuvchi "${dishName}" taomini so'radi.
+      wrap.innerHTML = fridgeItems
+        .map(
+          (item, i) => `
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+            ${item}
+            <button
+              type="button"
+              onclick="removeIngredient(${i})"
+              aria-label="${item} ni o'chirish"
+              class="text-emerald-300 hover:text-white font-bold leading-none ml-0.5"
+            >×</button>
+          </span>`
+        )
+        .join("");
+    }
 
-Ushbu taom bo'yicha quyidagi tartibda to'liq, tushunarli va tabiiy o'zbek tilida retsept yozib bering:
-1. **Taom nomi va kelib chiqishi:** Qaysi davlat yoki xalqning milliy taomi ekanligi va qisqacha tarixi.
-2. **Kerakli masalliqlar (aniq o'lchovlari bilan):**
-   - Asosiy mahsulotlar (gramm, dona, stakan yoki litrda).
-   - Ziravorlar (tuz, murch, kashnich, zira va boshqalar — choy qoshiq yoki osh qoshiqda).
-3. **Tayyorlanish vaqti va bosqichlari:**
-   - Qaysi masalliq qancha vaqt qovurilishi, qancha vaqt qaynatilishi yoki dimlanishini aniq daqiqalarda yozing.
-   - Har bir qadamni uyda o'qib, bemalol tayyorlay oladigan darajada sodda tushuntiring.
-4. **Foydali maslahat:** Taomni yanada mazaliroq chiqarish uchun bitta kichik sir.
-`;
+    /**
+     * Generate a recipe based on available fridge ingredients
+     */
+    async function searchByFridge() {
+      if (isLoading) return;
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+      if (fridgeItems.length === 0) {
+        showError("Avval kamida 1 ta masalliq qo‘shing!");
+        return;
+      }
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      contents: [
-        {
-          parts: [{ text: prompt }],
-        },
-      ],
-    }),
-  });
+      const list = fridgeItems.join(", ");
+      const prompt = `Foydalanuvchining muzlatkichida quyidagi masalliqlar bor: ${list}.
+Shu masalliqlardan tayyorlash mumkin bo'lgan 1 ta eng mazali taom retseptini tanlab, quyidagi 4 ta aniq bo'limda yozib bering:
 
-  const data = await response.json();
+## 1. Taom nomi va kelib chiqishi
+Taom haqida qisqacha ma'lumot va tarixi.
 
-  if (!response.ok || !data.candidates?.length) {
-    throw new Error(data.error?.message || "Gemini API dan javob olib bo'lmadi");
-  }
+## 2. Kerakli masalliqlar (aniq o'lchovlari bilan)
+Mavjud masalliqlar va kerak bo'lsa yetishmayotgan asosiy qo'shimchalarni aniq o'lchovlari bilan yozing.
 
-  return data.candidates[0].content.parts[0].text;
-}
+## 3. Tayyorlanish vaqti va bosqichlari
+Har bir bosqichni aniq daqiqalarda, sodda va tushunarli qilib yozing.
 
-     </script>
+## 4. Oshpaz siri (foydali maslahat)
+Taom yanada mazaliroq chiqishi uchun amaliy maslahat.`;
+
+      setLoading(true);
+      try {
+        const recipeText = await fetchGeminiWithBackoff(prompt);
+        lastRecipeText = recipeText;
+
+        document.getElementById("resultTitle").textContent = "Muzlatkich bo‘yicha retsept";
+        document.getElementById("resultContent").innerHTML = renderMarkdown(recipeText);
+        document.getElementById("resultBox").classList.remove("hidden");
+      } catch (err) {
+        showError(err.message || "Retseptni olib bo'lmadi.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    /**
+     * Copy generated recipe text to clipboard (iFrame safe)
+     */
+    function copyRecipe() {
+      if (!lastRecipeText) return;
+
+      const textarea = document.createElement("textarea");
+      textarea.value = lastRecipeText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("Retsept nusxalandi!");
+      } catch (err) {
+        showError("Nusxa olib bo'lmadi.");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+  </script>
 </body>
 </html>
